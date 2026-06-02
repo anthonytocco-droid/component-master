@@ -1,0 +1,1948 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Component Master — Noom</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+:root {
+  /* Noom Brand Colors */
+  --noom-pine:      #2B4010;
+  --noom-kale:      #316700;
+  --noom-sprout:    #A9D15A;
+  --noom-mint:      #C8E3B1;
+  --noom-blueberry: #1D3A44;
+  --noom-lagoon:    #05727A;
+  --noom-tarocco:   #FB513B;
+  --noom-black:     #191717;
+  --noom-gray:      #595959;
+  --noom-offwhite:  #F6F4EE;
+
+  --bg: #F0EDE6;
+  --surface: #ffffff;
+  --surface-2: #F6F4EE;
+  --border: #E0DDD5;
+  --border-strong: #C8C4BB;
+  --text: #191717;
+  --text-muted: #595959;
+  --text-light: #8a8580;
+  --primary: #316700;
+  --primary-light: #edf6e0;
+  --primary-dark: #2B4010;
+  --primary-glow: rgba(49,103,0,0.15);
+  --accent: #A9D15A;
+  --success: #316700;
+  --success-light: #edf6e0;
+  --warning: #d97706;
+  --warning-light: #fffbeb;
+  --danger: #FB513B;
+  --danger-light: #fff1ee;
+  --header-bg: #1D3A44;
+  --radius: 10px;
+  --radius-lg: 14px;
+  --radius-xl: 18px;
+  --shadow-xs: 0 1px 2px rgba(25,23,23,0.06);
+  --shadow-sm: 0 1px 4px rgba(25,23,23,0.08), 0 1px 2px rgba(25,23,23,0.05);
+  --shadow: 0 4px 12px rgba(25,23,23,0.08), 0 1px 3px rgba(25,23,23,0.06);
+  --shadow-lg: 0 16px 48px rgba(25,23,23,0.18), 0 4px 12px rgba(25,23,23,0.08);
+  --shadow-panel: 4px 0 24px rgba(25,23,23,0.06);
+  --panel-width: 640px;
+  --header-h: 60px;
+  --statsbar-h: 72px;
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { height: 100%; }
+body { font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; background: var(--bg); color: var(--text); font-size: 13.5px; line-height: 1.55; height: 100%; -webkit-font-smoothing: antialiased; }
+
+/* ── HEADER ─────────────────────────────────── */
+.header {
+  background: var(--header-bg);
+  height: var(--header-h);
+  padding: 0 24px;
+  display: flex; align-items: center; justify-content: space-between;
+  position: sticky; top: 0; z-index: 100;
+  border-bottom: 1px solid rgba(255,255,255,0.06);
+}
+.header::after {
+  content: '';
+  position: absolute; bottom: 0; left: 0; right: 0; height: 2px;
+  background: linear-gradient(90deg, var(--noom-kale), var(--noom-sprout) 50%, var(--noom-lagoon));
+  opacity: 0.9;
+}
+.header-brand { display: flex; align-items: center; gap: 16px; }
+.noom-logo-wrap { display: flex; align-items: center; gap: 12px; }
+.noom-logo-img { height: 26px; width: auto; filter: brightness(0) invert(1); display: block; }
+.header-divider-v { width: 1px; height: 24px; background: rgba(255,255,255,0.15); }
+.header-title { font-size: 13px; font-weight: 600; color: #a9d15a; letter-spacing: 0.04em; text-transform: uppercase; }
+.header-sub { font-size: 10.5px; color: rgba(255,255,255,0.35); margin-top: 1px; }
+.header-divider { width: 1px; height: 28px; background: rgba(255,255,255,0.08); margin: 0 8px; }
+.header-actions { display: flex; align-items: center; gap: 8px; }
+.search-wrap { position: relative; }
+.search-wrap input {
+  background: rgba(255,255,255,0.05);
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 8px;
+  color: #e2e8f0;
+  padding: 7px 14px 7px 34px;
+  font-size: 12.5px;
+  width: 230px;
+  outline: none;
+  transition: all 0.2s;
+  font-family: inherit;
+}
+.search-wrap input::placeholder { color: #3d4d63; }
+.search-wrap input:focus { background: rgba(255,255,255,0.08); border-color: rgba(59,110,248,0.5); box-shadow: 0 0 0 3px rgba(59,110,248,0.12); }
+.search-icon { position: absolute; left: 11px; top: 50%; transform: translateY(-50%); color: #3d4d63; font-size: 13px; pointer-events: none; }
+
+/* ── BUTTONS ─────────────────────────────────── */
+.btn {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 7px 14px; border-radius: 8px;
+  font-size: 12.5px; font-weight: 500;
+  border: none; cursor: pointer;
+  transition: all 0.15s; white-space: nowrap;
+  font-family: inherit; letter-spacing: -0.01em;
+}
+.btn-primary { background: var(--primary); color: white; box-shadow: 0 1px 3px rgba(59,110,248,0.3); }
+.btn-primary:hover { background: var(--primary-dark); box-shadow: 0 3px 10px rgba(59,110,248,0.4); transform: translateY(-1px); }
+.btn-secondary { background: rgba(255,255,255,0.07); color: #c8d5ec; border: 1px solid rgba(255,255,255,0.1); }
+.btn-secondary:hover { background: rgba(255,255,255,0.11); color: #fff; }
+.btn-outline { background: var(--surface); color: var(--text); border: 1px solid var(--border-strong); }
+.btn-outline:hover { background: var(--surface-2); border-color: var(--primary); color: var(--primary); }
+.btn-save { background: var(--success); color: white; box-shadow: 0 1px 3px rgba(14,164,114,0.3); }
+.btn-save:hover { background: #0c9267; transform: translateY(-1px); }
+.btn-danger { background: var(--danger); color: white; }
+.btn-danger:hover { background: #dc2626; }
+.btn-ghost { background: transparent; color: var(--text-muted); border: 1px solid var(--border); }
+.btn-ghost:hover { background: var(--surface-2); color: var(--text); }
+.btn-sm { padding: 5px 10px; font-size: 12px; }
+.btn-xs { padding: 3px 8px; font-size: 11px; border-radius: 5px; }
+.btn-icon { padding: 6px; border-radius: 7px; }
+
+/* ── STATS BAR ─────────────────────────────────── */
+.stats-bar {
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  padding: 0 28px;
+  display: flex; gap: 0;
+  height: var(--statsbar-h);
+}
+.stat {
+  display: flex; align-items: center; gap: 12px;
+  padding: 0 28px 0 0; margin-right: 28px;
+  border-right: 1px solid var(--border);
+  cursor: default;
+}
+.stat:last-child { border-right: none; }
+.stat-icon {
+  width: 36px; height: 36px; border-radius: 9px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 16px; flex-shrink: 0;
+}
+.stat-icon-blue { background: var(--primary-light); }
+.stat-icon-green { background: #e8f5d0; }
+.stat-icon-amber { background: #fff3ee; }
+.stat-icon-purple { background: #e6f2f3; }
+.stat-text { display: flex; flex-direction: column; }
+.stat-value { font-size: 20px; font-weight: 700; color: var(--text); letter-spacing: -0.03em; line-height: 1.1; }
+.stat-label { font-size: 10.5px; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.06em; margin-top: 1px; }
+
+/* ── EDIT BANNER ─────────────────────────────────── */
+.edit-banner {
+  background: linear-gradient(90deg, #fffbeb, #fef3c7);
+  border-bottom: 2px solid #fbbf24;
+  padding: 9px 24px;
+  display: flex; align-items: center; justify-content: space-between;
+}
+.edit-banner-left { display: flex; align-items: center; gap: 8px; color: #78350f; font-size: 13px; font-weight: 500; }
+.edit-banner.hidden { display: none; }
+
+/* ── MAIN LAYOUT ─────────────────────────────────── */
+.main-layout {
+  display: flex;
+  height: calc(100vh - var(--header-h) - var(--statsbar-h));
+  overflow: hidden;
+}
+
+/* ── SIDEBAR ─────────────────────────────────── */
+.sidebar {
+  width: 210px; flex-shrink: 0;
+  background: var(--surface);
+  border-right: 1px solid var(--border);
+  overflow-y: auto;
+  padding: 16px 0;
+}
+.sidebar-section { margin-bottom: 4px; }
+.sidebar-heading {
+  font-size: 10px; font-weight: 600; color: var(--text-light);
+  text-transform: uppercase; letter-spacing: 0.09em;
+  padding: 6px 16px 8px;
+}
+.sidebar-item {
+  padding: 7px 14px 7px 16px;
+  cursor: pointer; font-size: 12.5px; color: var(--text-muted);
+  display: flex; align-items: center; justify-content: space-between;
+  transition: all 0.12s;
+  border-left: 2px solid transparent;
+  margin: 1px 6px 1px 0;
+  border-radius: 0 7px 7px 0;
+}
+.sidebar-item:hover { background: var(--surface-2); color: var(--text); }
+.sidebar-item.active {
+  background: var(--primary-light);
+  color: var(--primary);
+  font-weight: 600;
+  border-left-color: var(--primary);
+}
+.sidebar-count {
+  background: #e8edf5; color: var(--text-muted);
+  border-radius: 20px; padding: 1px 7px; font-size: 10.5px; font-weight: 500;
+}
+.sidebar-item.active .sidebar-count { background: #c7d7fd; color: var(--primary); }
+
+/* ── CONTENT AREA ─────────────────────────────────── */
+.content-area { flex: 1; overflow-y: auto; display: flex; flex-direction: column; min-width: 0; }
+.content-toolbar {
+  padding: 12px 20px;
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  display: flex; align-items: center; justify-content: space-between;
+  flex-wrap: wrap; gap: 8px;
+  position: sticky; top: 0; z-index: 10;
+}
+.toolbar-left { display: flex; align-items: center; gap: 8px; }
+.toolbar-right { display: flex; align-items: center; gap: 8px; }
+select.filter-select {
+  border: 1px solid var(--border-strong);
+  border-radius: 7px; padding: 6px 10px;
+  font-size: 12.5px; background: var(--surface);
+  color: var(--text); outline: none; cursor: pointer;
+  font-family: inherit;
+}
+select.filter-select:focus { border-color: var(--primary); }
+.result-count { font-size: 12px; color: var(--text-muted); padding: 0 4px; }
+
+/* ── TABLE ─────────────────────────────────── */
+.table-wrap { padding: 16px 20px 24px; flex: 1; }
+.table-card {
+  background: var(--surface);
+  border-radius: var(--radius-xl);
+  overflow: hidden;
+  box-shadow: var(--shadow);
+  border: 1px solid var(--border);
+}
+table { width: 100%; border-collapse: collapse; }
+thead tr {
+  background: var(--surface-2);
+  border-bottom: 1px solid var(--border);
+}
+th {
+  padding: 11px 14px;
+  text-align: left; font-size: 10.5px; font-weight: 600;
+  color: var(--text-muted); text-transform: uppercase;
+  letter-spacing: 0.07em; white-space: nowrap;
+  cursor: pointer; user-select: none;
+  transition: color 0.12s;
+}
+th:hover { color: var(--text); }
+td {
+  padding: 12px 14px; font-size: 13px;
+  border-bottom: 1px solid var(--border);
+  vertical-align: middle;
+}
+tr:last-child td { border-bottom: none; }
+tr.component-row { cursor: pointer; transition: background 0.1s; }
+tr.component-row:hover td { background: #f8fafd; }
+tr.component-row.selected td { background: #edf6e0; }
+tr.component-row.selected td:first-child { box-shadow: inset 3px 0 0 var(--noom-kale); }
+
+.sku-badge {
+  font-family: "SF Mono", "Fira Code", ui-monospace, monospace;
+  font-size: 10.5px; background: #f0f4fa; color: #4b5a72;
+  padding: 3px 8px; border-radius: 5px; white-space: nowrap;
+  border: 1px solid var(--border);
+  letter-spacing: 0.02em;
+}
+.cat-badge {
+  font-size: 10.5px; padding: 3px 9px; border-radius: 20px;
+  font-weight: 600; white-space: nowrap; letter-spacing: 0.01em;
+}
+.cat-med { background: #d6ecff; color: #1D3A44; }
+.cat-supplement { background: #e8f5d0; color: #2B4010; }
+.cat-ancillary { background: #fff1ee; color: #c2380f; }
+.cat-b2b { background: #e6f2f3; color: #05727A; }
+.cat-other { background: #F6F4EE; color: #595959; }
+.price-cell { font-weight: 700; color: var(--text); font-size: 13px; letter-spacing: -0.01em; }
+.tiers-pill {
+  display: inline-block; font-size: 9px; font-weight: 700;
+  background: #e8f5d0; color: var(--noom-kale);
+  padding: 1px 5px; border-radius: 4px; margin-left: 4px;
+  letter-spacing: 0.04em; vertical-align: middle;
+}
+.lead-cell { color: var(--text-muted); font-size: 12px; }
+.no-results { text-align: center; padding: 60px 20px; color: var(--text-muted); font-size: 14px; }
+
+/* ── DETAIL PANEL ─────────────────────────────────── */
+.detail-panel {
+  width: var(--panel-width); flex-shrink: 0;
+  background: var(--surface);
+  border-left: 1px solid var(--border);
+  display: flex; flex-direction: column;
+  overflow: hidden;
+  transition: width 0.25s cubic-bezier(0.4,0,0.2,1);
+  box-shadow: var(--shadow-panel);
+}
+.detail-panel.hidden { width: 0; }
+.panel-header {
+  padding: 18px 20px 14px;
+  border-bottom: 1px solid var(--border);
+  flex-shrink: 0;
+  background: linear-gradient(to bottom, #fafcff, var(--surface));
+}
+.panel-title-row {
+  display: flex; align-items: flex-start;
+  justify-content: space-between; gap: 8px; margin-bottom: 6px;
+}
+.panel-title { font-size: 15px; font-weight: 700; color: var(--text); line-height: 1.3; flex: 1; letter-spacing: -0.02em; }
+.panel-meta { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.panel-sku { font-family: monospace; font-size: 11.5px; color: var(--text-muted); background: var(--surface-2); padding: 2px 8px; border-radius: 4px; border: 1px solid var(--border); }
+.contract-source { font-size: 10.5px; color: var(--text-muted); background: var(--surface-2); padding: 2px 8px; border-radius: 4px; border: 1px solid var(--border); }
+.panel-close {
+  background: none; border: none; cursor: pointer;
+  color: var(--text-muted); font-size: 18px;
+  padding: 3px 6px; border-radius: 6px; transition: all 0.1s;
+  line-height: 1; flex-shrink: 0;
+}
+.panel-close:hover { background: #f1f5f9; color: var(--text); }
+
+/* ── TABS ─────────────────────────────────── */
+.tab-bar {
+  display: flex;
+  border-bottom: 1px solid var(--border);
+  background: var(--surface-2);
+  flex-shrink: 0; overflow-x: auto;
+  padding: 0 12px;
+  gap: 2px;
+}
+.tab-bar::-webkit-scrollbar { height: 0; }
+.tab {
+  padding: 10px 13px;
+  font-size: 12px; font-weight: 500; color: var(--text-muted);
+  cursor: pointer; border-bottom: 2px solid transparent;
+  white-space: nowrap; transition: all 0.15s;
+  border-radius: 0;
+}
+.tab:hover { color: var(--text); }
+.tab.active { color: var(--primary); border-bottom-color: var(--primary); font-weight: 600; }
+.panel-body { flex: 1; overflow-y: auto; padding: 20px; }
+.panel-body::-webkit-scrollbar { width: 4px; }
+.panel-body::-webkit-scrollbar-track { background: transparent; }
+.panel-body::-webkit-scrollbar-thumb { background: var(--border); border-radius: 2px; }
+.panel-footer {
+  padding: 12px 20px;
+  border-top: 1px solid var(--border);
+  display: flex; gap: 8px; justify-content: flex-end;
+  background: var(--surface-2); flex-shrink: 0;
+}
+
+/* ── FIELDS ─────────────────────────────────── */
+.field-group { margin-bottom: 22px; }
+.field-group-title {
+  font-size: 10px; font-weight: 700; color: var(--text-light);
+  text-transform: uppercase; letter-spacing: 0.09em;
+  margin-bottom: 12px; padding-bottom: 7px;
+  border-bottom: 1px solid var(--border);
+  display: flex; align-items: center; gap: 6px;
+}
+.field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 12px; }
+.field-row.single { grid-template-columns: 1fr; }
+.field-row.triple { grid-template-columns: 1fr 1fr 1fr; }
+.field { display: flex; flex-direction: column; gap: 5px; }
+.field-label { font-size: 10.5px; font-weight: 600; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.06em; }
+.field-value { font-size: 13px; color: var(--text); padding: 3px 0; min-height: 22px; }
+.field-value.empty { color: var(--text-light); font-style: italic; font-size: 12.5px; }
+.field input, .field textarea, .field select {
+  border: 1px solid var(--border-strong);
+  border-radius: 7px; padding: 7px 10px;
+  font-size: 13px; color: var(--text);
+  outline: none; transition: all 0.15s;
+  font-family: inherit; width: 100%;
+  background: var(--surface);
+}
+.field input:focus, .field textarea:focus, .field select:focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px var(--primary-glow);
+}
+.field textarea { resize: vertical; min-height: 72px; }
+
+/* ── PRICING TABLE ─────────────────────────────────── */
+.pricing-table { width: 100%; border-collapse: collapse; margin-top: 8px; border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; }
+.pricing-table th { background: var(--surface-2); padding: 9px 12px; font-size: 10.5px; font-weight: 600; color: var(--text-muted); text-transform: uppercase; text-align: left; letter-spacing: 0.05em; }
+.pricing-table td { padding: 9px 12px; font-size: 13px; border-top: 1px solid var(--border); }
+.pricing-table tr:first-child td { border-top: none; }
+.pricing-table tr:hover td { background: #f8fafd; }
+
+/* ── SUPPLIER CARD ─────────────────────────────────── */
+.supplier-card {
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 14px; margin-bottom: 12px;
+  background: var(--surface-2);
+  position: relative;
+  transition: box-shadow 0.15s;
+}
+.supplier-card:hover { box-shadow: var(--shadow-xs); }
+.supplier-card-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; }
+.supplier-name-badge {
+  display: flex; align-items: center; gap: 8px;
+}
+.supplier-avatar {
+  width: 28px; height: 28px; border-radius: 6px;
+  background: linear-gradient(135deg, var(--noom-kale), var(--noom-lagoon));
+  display: flex; align-items: center; justify-content: center;
+  font-size: 12px; font-weight: 700; color: white; flex-shrink: 0;
+}
+.supplier-name { font-weight: 600; font-size: 13.5px; }
+.supplier-fields { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+
+/* ── ALTERNATES ─────────────────────────────────── */
+.alternate-card { border: 1px solid var(--border); border-radius: var(--radius); padding: 12px; margin-bottom: 10px; background: var(--surface-2); position: relative; }
+.alternate-fields { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+
+/* ── DOCUMENTS ─────────────────────────────────── */
+.doc-list { display: flex; flex-direction: column; gap: 8px; }
+.doc-item {
+  display: flex; align-items: center; gap: 12px;
+  padding: 11px 14px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface-2);
+  transition: all 0.12s;
+}
+.doc-item:hover { box-shadow: var(--shadow-xs); border-color: var(--border-strong); }
+.doc-icon { width: 34px; height: 34px; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 16px; flex-shrink: 0; }
+.doc-icon.pdf { background: #fee2e2; }
+.doc-icon.img { background: #dbeafe; }
+.doc-icon.doc { background: #ede9fe; }
+.doc-icon.other { background: #f1f5f9; }
+.doc-info { flex: 1; min-width: 0; }
+.doc-name { font-size: 13px; font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.doc-meta { font-size: 11px; color: var(--text-muted); margin-top: 1px; }
+.doc-type-badge { font-size: 10px; font-weight: 700; padding: 2px 7px; border-radius: 20px; text-transform: uppercase; letter-spacing: 0.04em; }
+.doc-type-drawing { background: #dbeafe; color: #1d4ed8; }
+.doc-type-spec { background: #dcfce7; color: #15803d; }
+.doc-type-pkg { background: #fef3c7; color: #92400e; }
+.doc-type-other { background: #f1f5f9; color: #64748b; }
+.upload-drop {
+  border: 2px dashed var(--border-strong);
+  border-radius: var(--radius);
+  padding: 28px; text-align: center;
+  color: var(--text-muted); cursor: pointer;
+  transition: all 0.2s; margin-top: 12px;
+}
+.upload-drop:hover { border-color: var(--primary); background: var(--primary-light); color: var(--primary); }
+.upload-drop input { display: none; }
+
+/* ── MODAL ─────────────────────────────────── */
+.modal-overlay {
+  position: fixed; inset: 0;
+  background: rgba(8,15,30,0.55);
+  backdrop-filter: blur(4px);
+  z-index: 200;
+  display: flex; align-items: center; justify-content: center;
+  padding: 24px;
+  animation: fadeIn 0.15s ease;
+}
+.modal-overlay.hidden { display: none; }
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+.modal {
+  background: var(--surface);
+  border-radius: var(--radius-xl);
+  width: 100%; max-width: 740px;
+  max-height: 88vh;
+  display: flex; flex-direction: column;
+  box-shadow: var(--shadow-lg);
+  border: 1px solid var(--border);
+  animation: slideUp 0.2s cubic-bezier(0.34,1.56,0.64,1);
+}
+@keyframes slideUp { from { opacity: 0; transform: translateY(16px) scale(0.98); } to { opacity: 1; transform: none; } }
+.modal-header {
+  padding: 20px 24px;
+  border-bottom: 1px solid var(--border);
+  display: flex; align-items: center; justify-content: space-between;
+  flex-shrink: 0;
+  background: linear-gradient(to bottom, #fafcff, var(--surface));
+  border-radius: var(--radius-xl) var(--radius-xl) 0 0;
+}
+.modal-title { font-size: 15px; font-weight: 700; letter-spacing: -0.01em; }
+.modal-close { background: none; border: none; cursor: pointer; color: var(--text-muted); font-size: 20px; padding: 2px 7px; border-radius: 7px; transition: all 0.1s; }
+.modal-close:hover { background: var(--surface-2); color: var(--text); }
+.modal-body { padding: 24px; overflow-y: auto; flex: 1; }
+.modal-footer { padding: 16px 24px; border-top: 1px solid var(--border); display: flex; gap: 8px; justify-content: flex-end; flex-shrink: 0; border-radius: 0 0 var(--radius-xl) var(--radius-xl); background: var(--surface-2); }
+
+/* ── CONTRACT UPLOAD ─────────────────────────────────── */
+.parse-tabs { display: flex; background: var(--surface-2); border: 1px solid var(--border); border-radius: 8px; overflow: hidden; margin-bottom: 18px; padding: 3px; gap: 2px; }
+.parse-tab { flex: 1; padding: 7px; text-align: center; font-size: 12.5px; cursor: pointer; color: var(--text-muted); border-radius: 6px; transition: all 0.15s; font-weight: 500; }
+.parse-tab.active { background: var(--surface); color: var(--primary); font-weight: 600; box-shadow: var(--shadow-xs); }
+.parse-section { display: none; }
+.parse-section.active { display: block; }
+.api-key-row {
+  display: flex; align-items: center; gap: 10px;
+  margin-bottom: 18px; padding: 12px 14px;
+  background: #fffbeb; border: 1px solid #fbbf24;
+  border-radius: 9px;
+}
+.api-key-row input { flex: 1; border: 1px solid var(--border-strong); border-radius: 7px; padding: 7px 10px; font-size: 13px; font-family: monospace; outline: none; background: white; }
+.api-key-row input:focus { border-color: var(--primary); box-shadow: 0 0 0 3px var(--primary-glow); }
+.preview-table-wrap { max-height: 300px; overflow-y: auto; border: 1px solid var(--border); border-radius: var(--radius); margin-top: 12px; }
+.preview-table { width: 100%; border-collapse: collapse; }
+.preview-table th { background: var(--surface-2); padding: 9px 10px; font-size: 10.5px; font-weight: 600; color: var(--text-muted); text-transform: uppercase; text-align: left; position: sticky; top: 0; border-bottom: 1px solid var(--border); }
+.preview-table td { padding: 9px 10px; font-size: 12.5px; border-top: 1px solid var(--border); }
+.preview-table tr:hover td { background: var(--surface-2); }
+.check-col { width: 36px; }
+.status-msg { padding: 11px 14px; border-radius: 8px; font-size: 13px; margin-top: 12px; display: flex; align-items: center; gap: 8px; }
+.status-msg.loading { background: var(--primary-light); color: var(--primary); border: 1px solid #bfdbfe; }
+.status-msg.error { background: var(--danger-light); color: var(--danger); border: 1px solid #fecaca; }
+.status-msg.success { background: var(--success-light); color: var(--success); border: 1px solid #bbf7d0; }
+.spinner { display: inline-block; width: 14px; height: 14px; border: 2px solid #bfdbfe; border-top-color: var(--primary); border-radius: 50%; animation: spin 0.7s linear infinite; flex-shrink: 0; }
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* ── PAYMENT TERMS BOX ─────────────────────────────────── */
+.payment-terms-box {
+  background: linear-gradient(135deg, #edf6e0, #e6f2f3);
+  border: 1px solid var(--noom-mint);
+  border-radius: var(--radius); padding: 14px; margin-bottom: 12px;
+}
+.payment-terms-box .terms-label { font-size: 10px; font-weight: 700; color: var(--noom-kale); text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 5px; }
+.payment-terms-box .terms-value { font-size: 13px; color: var(--text); line-height: 1.6; }
+
+/* ── MISC ─────────────────────────────────── */
+.hidden { display: none !important; }
+.divider { border: none; border-top: 1px solid var(--border); margin: 18px 0; }
+.contract-source { font-size: 10.5px; color: var(--text-muted); background: var(--surface-2); padding: 2px 8px; border-radius: 4px; border: 1px solid var(--border); display: inline-block; }
+.section-add-btn {
+  width: 100%; margin-top: 10px;
+  border: 2px dashed var(--border-strong);
+  border-radius: var(--radius); padding: 10px;
+  text-align: center; color: var(--text-muted);
+  cursor: pointer; font-size: 12.5px; font-family: inherit;
+  background: transparent; transition: all 0.2s;
+}
+.section-add-btn:hover { border-color: var(--primary); color: var(--primary); background: var(--primary-light); }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header class="header">
+  <div class="header-brand">
+    <div class="noom-logo-wrap">
+      <img class="noom-logo-img" src="https://assets.noom.com/uploads/2022/09/Noom_Wordmark_Black.png" alt="Noom" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+      <div style="display:none;width:72px;height:26px;background:linear-gradient(135deg,var(--noom-kale),var(--noom-sprout));border-radius:6px;align-items:center;justify-content:center;font-weight:800;font-size:15px;color:white;letter-spacing:0.02em;">noom</div>
+    </div>
+    <div class="header-divider-v"></div>
+    <div>
+      <div class="header-title">Component Master</div>
+      <div class="header-sub">Packaging &amp; Component Catalog</div>
+    </div>
+  </div>
+  <div class="header-actions">
+    <button class="btn btn-secondary" onclick="openUploadModal('contract')">⬆ Upload Contract</button>
+    <button class="btn btn-secondary" onclick="openUploadModal('quote')">⬆ Upload Quote</button>
+    <button class="btn btn-secondary" onclick="openAddComponent()">+ Add Component</button>
+  </div>
+</header>
+
+<!-- STATS BAR -->
+<div class="stats-bar">
+  <div class="stat">
+    <div class="stat-icon stat-icon-blue">📦</div>
+    <div class="stat-text"><span class="stat-value" id="statComponents">0</span><span class="stat-label">Components</span></div>
+  </div>
+  <div class="stat">
+    <div class="stat-icon stat-icon-purple">🏷</div>
+    <div class="stat-text"><span class="stat-value" id="statCategories">0</span><span class="stat-label">Categories</span></div>
+  </div>
+  <div class="stat">
+    <div class="stat-icon stat-icon-green">🏭</div>
+    <div class="stat-text"><span class="stat-value" id="statSuppliers">0</span><span class="stat-label">Suppliers</span></div>
+  </div>
+  <div class="stat">
+    <div class="stat-icon stat-icon-amber">📄</div>
+    <div class="stat-text"><span class="stat-value" id="statSources">0</span><span class="stat-label">Contracts</span></div>
+  </div>
+</div>
+
+<!-- EDIT BANNER -->
+<div class="edit-banner hidden" id="editBanner">
+  <div class="edit-banner-left">✎ <strong>Edit Mode Active</strong> — All fields are now editable. Click Save to persist changes.</div>
+  <div style="display:flex;gap:8px;">
+    <button class="btn btn-sm btn-ghost" onclick="cancelEdit()">Cancel</button>
+    <button class="btn btn-sm btn-save" onclick="saveEdit()">Save Changes</button>
+  </div>
+</div>
+
+<!-- MAIN LAYOUT -->
+<div class="main-layout">
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <div class="sidebar-section">
+      <div class="sidebar-heading">Categories</div>
+      <div id="sidebarCategories"></div>
+    </div>
+    <div class="sidebar-section" style="margin-top:16px;">
+      <div class="sidebar-heading">Subcategories</div>
+      <div id="sidebarSubcategories"></div>
+    </div>
+  </aside>
+
+  <!-- CONTENT -->
+  <div class="content-area">
+    <div class="content-toolbar">
+      <div class="toolbar-left">
+        <div style="position:relative;">
+          <span style="position:absolute;left:10px;top:50%;transform:translateY(-50%);color:var(--text-muted);font-size:14px;pointer-events:none;">⌕</span>
+          <input type="text" id="toolbarSearch" placeholder="Search Component" oninput="onToolbarSearch(this.value)" style="border:1px solid var(--border-strong);border-radius:8px;padding:7px 12px 7px 30px;font-size:13px;width:220px;outline:none;font-family:inherit;transition:all 0.15s;" onfocus="this.style.borderColor='var(--primary)';this.style.boxShadow='0 0 0 3px var(--primary-glow)'" onblur="this.style.borderColor='var(--border-strong)';this.style.boxShadow='none'">
+        </div>
+        <select class="filter-select" id="categoryFilter" onchange="applyFilters()">
+          <option value="">All Categories</option>
+        </select>
+        <select class="filter-select" id="sortSelect" onchange="applyFilters()">
+          <option value="description">Sort: Name A→Z</option>
+          <option value="sku">Sort: SKU</option>
+          <option value="price_asc">Sort: Price Low→High</option>
+          <option value="price_desc">Sort: Price High→Low</option>
+          <option value="leadtime">Sort: Lead Time</option>
+        </select>
+        <span class="result-count" id="resultCount"></span>
+      </div>
+      <div class="toolbar-right"></div>
+    </div>
+    <div class="table-wrap">
+      <div id="selectHint" style="background:linear-gradient(135deg,#eef2ff,#f0f9ff);border:1px solid #c7d7fd; style="background:#eff6ff;border:1px solid #bfdbfe;border-radius:8px;padding:10px 16px;margin-bottom:12px;font-size:13px;color:#1d4ed8;display:flex;align-items:center;gap:8px;">
+        <span>👆</span><span><strong>Click any row</strong> to open the full detail panel — including Specifications, Drawings, Pricing tiers, Suppliers, and Alternates. Then click <strong>Edit</strong> to modify any field.</span>
+      </div>
+      <div class="table-card">
+        <table>
+          <thead>
+            <tr>
+              <th onclick="setSortField('sku')">Internal SKU</th>
+              <th onclick="setSortField('description')">Description</th>
+              <th>Category</th>
+              <th>Unit</th>
+              <th>MOQ</th>
+              <th onclick="setSortField('price_asc')">Unit Price</th>
+              <th onclick="setSortField('leadtime')">Lead Time</th>
+              <th>Supplier</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody id="componentTableBody"></tbody>
+        </table>
+        <div id="noResults" class="no-results hidden">No components match your search.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- DETAIL PANEL -->
+  <div class="detail-panel hidden" id="detailPanel">
+    <div class="panel-header">
+      <div>
+        <div class="panel-title-row">
+          <span class="panel-title" id="panelTitle">Component Detail</span>
+          <button class="panel-close" onclick="closePanel()">✕</button>
+        </div>
+        <span class="panel-sku" id="panelSku"></span>
+        <span class="contract-source" id="panelSource" style="margin-left:8px;"></span>
+      </div>
+    </div>
+    <div class="tab-bar" id="tabBar">
+      <div class="tab active" onclick="switchTab('overview')">Overview</div>
+      <div class="tab" onclick="switchTab('pricing')">Pricing</div>
+      <div class="tab" onclick="switchTab('suppliers')">Suppliers</div>
+      <div class="tab" onclick="switchTab('leadtime')">Lead Time &amp; Terms</div>
+      <div class="tab" onclick="switchTab('alternates')">Alternates</div>
+      <div class="tab" onclick="switchTab('documents')">📎 Documents</div>
+    </div>
+    <div class="panel-body" id="panelBody"></div>
+    <div class="panel-footer">
+      <button class="btn btn-ghost btn-sm" onclick="closePanel()">Close</button>
+      <button class="btn btn-sm" id="panelEditBtn" style="background:var(--noom-blueberry);color:white;" onclick="toggleEditMode()">✎ Edit</button>
+    </div>
+  </div>
+</div>
+
+<!-- UPLOAD CONTRACT / QUOTE MODAL -->
+<div class="modal-overlay hidden" id="uploadModal">
+  <div class="modal" style="max-width:700px;">
+    <div class="modal-header">
+      <span class="modal-title" id="uploadModalTitle">⬆ Upload Contract</span>
+      <button class="modal-close" onclick="closeUploadModal()">✕</button>
+    </div>
+    <div class="modal-body" style="padding:20px;">
+
+      <!-- DRAG & DROP ZONE -->
+      <div id="dropZone" style="border:2px dashed var(--border-strong);border-radius:12px;padding:32px 20px;text-align:center;cursor:pointer;transition:all 0.2s;margin-bottom:16px;position:relative;" onclick="document.getElementById('contractFileInput').click()" ondragover="onDragOver(event)" ondragleave="onDragLeave(event)" ondrop="onDrop(event)">
+        <input type="file" id="contractFileInput" accept=".pdf,.txt,.csv,.md" style="display:none" onchange="handleFileUpload(event)">
+        <div id="dropZoneIcon" style="font-size:36px;margin-bottom:8px;">📂</div>
+        <div style="font-size:14px;font-weight:600;color:var(--text);" id="dropZoneTitle">Drag &amp; drop your file here</div>
+        <div style="font-size:12px;color:var(--text-muted);margin-top:4px;">PDF, TXT, CSV — or click to browse</div>
+        <div id="uploadedFileName" style="margin-top:10px;font-size:12.5px;font-weight:500;color:var(--primary);"></div>
+      </div>
+
+      <!-- DIVIDER -->
+      <div style="display:flex;align-items:center;gap:10px;margin-bottom:14px;">
+        <div style="flex:1;height:1px;background:var(--border);"></div>
+        <span style="font-size:11px;color:var(--text-muted);font-weight:500;">OR PASTE TEXT</span>
+        <div style="flex:1;height:1px;background:var(--border);"></div>
+      </div>
+
+      <!-- PASTE AREA -->
+      <textarea id="contractTextarea" rows="7" style="width:100%;border:1px solid var(--border-strong);border-radius:8px;padding:12px;font-size:12.5px;font-family:inherit;resize:vertical;outline:none;transition:border-color 0.15s;" placeholder="Paste contract, quote, or rate card text here…" onfocus="this.style.borderColor='var(--primary)'" onblur="this.style.borderColor='var(--border-strong)'"></textarea>
+
+      <!-- OPTIONAL CLAUDE AI -->
+      <div style="margin-top:14px;">
+        <div style="display:flex;align-items:center;gap:8px;margin-bottom:8px;cursor:pointer;" onclick="toggleApiKey()">
+          <div id="aiToggleIcon" style="font-size:12px;color:var(--text-muted);transition:transform 0.2s;">▶</div>
+          <span style="font-size:12px;font-weight:600;color:var(--text-muted);">Optional: Enhance parsing with Claude AI</span>
+          <span style="font-size:10.5px;color:var(--text-light);background:var(--surface-2);padding:1px 7px;border-radius:10px;border:1px solid var(--border);">Better accuracy for complex docs</span>
+        </div>
+        <div id="apiKeyRow" style="display:none;background:var(--surface-2);border:1px solid var(--border);border-radius:8px;padding:12px;gap:8px;align-items:center;flex-wrap:wrap;">
+          <span style="font-size:12px;color:var(--text-muted);flex-shrink:0;">API Key (from console.anthropic.com):</span>
+          <input type="password" id="apiKeyInput" placeholder="sk-ant-…" style="flex:1;min-width:200px;border:1px solid var(--border-strong);border-radius:6px;padding:6px 10px;font-size:12.5px;font-family:monospace;outline:none;background:white;">
+        </div>
+      </div>
+
+      <div id="parseStatus" style="margin-top:12px;"></div>
+
+      <!-- PREVIEW -->
+      <div id="previewSection" class="hidden" style="margin-top:16px;">
+        <hr class="divider">
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;">
+          <strong style="font-size:13.5px;">Extracted Components — Review &amp; Select</strong>
+          <label style="font-size:12px;color:var(--text-muted);cursor:pointer;display:flex;align-items:center;gap:4px;"><input type="checkbox" id="selectAllParsed" onchange="toggleSelectAll()"> Select All</label>
+        </div>
+        <div class="preview-table-wrap">
+          <table class="preview-table">
+            <thead><tr>
+              <th class="check-col"></th>
+              <th>SKU</th>
+              <th>Description</th>
+              <th>Price</th>
+              <th>Lead Time</th>
+              <th>Supplier</th>
+            </tr></thead>
+            <tbody id="previewTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-ghost" onclick="closeUploadModal()">Cancel</button>
+      <button class="btn btn-outline" id="parseBtn" onclick="parseContract()">⚡ Parse Document</button>
+      <button class="btn btn-primary hidden" id="addParsedBtn" onclick="addParsedComponents()">Add Selected</button>
+    </div>
+  </div>
+</div>
+
+<!-- ADD COMPONENT MODAL -->
+<div class="modal-overlay hidden" id="addComponentModal">
+  <div class="modal">
+    <div class="modal-header">
+      <span class="modal-title">+ Add New Component</span>
+      <button class="modal-close" onclick="document.getElementById('addComponentModal').classList.add('hidden')">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="field-row">
+        <div class="field"><label class="field-label">Internal SKU *</label><input type="text" id="newSku" placeholder="e.g. PKG-BOX-001"></div>
+        <div class="field"><label class="field-label">Part Number</label><input type="text" id="newPartNumber" placeholder="Manufacturer part #"></div>
+      </div>
+      <div class="field-row single">
+        <div class="field"><label class="field-label">Description *</label><input type="text" id="newDescription" placeholder="Component description"></div>
+      </div>
+      <div class="field-row">
+        <div class="field"><label class="field-label">Category</label>
+          <select id="newCategory"><option>Med</option><option>Supplements</option><option>B2B</option><option>Ancillary</option><option>Other</option></select>
+        </div>
+        <div class="field"><label class="field-label">Subcategory</label><input type="text" id="newSubcategory" placeholder="e.g. Packaging, Ancillary"></div>
+      </div>
+      <div class="field-row">
+        <div class="field"><label class="field-label">Unit of Measure</label><input type="text" id="newUnit" placeholder="e.g. Bag, Box, Each"></div>
+        <div class="field"><label class="field-label">MOQ</label><input type="text" id="newMoq" placeholder="e.g. 50,000"></div>
+      </div>
+      <div class="field-row">
+        <div class="field"><label class="field-label">Unit Price ($)</label><input type="number" id="newPrice" step="0.01" placeholder="0.00"></div>
+        <div class="field"><label class="field-label">Standard Lead Time</label><input type="text" id="newLeadTime" placeholder="e.g. 2 weeks, 3 months"></div>
+      </div>
+      <div class="field-row single">
+        <div class="field"><label class="field-label">Specifications</label><input type="text" id="newSpecs" placeholder="e.g. 50 unit, 6mm, 31 gauge"></div>
+      </div>
+      <div class="field-row">
+        <div class="field"><label class="field-label">Material</label><input type="text" id="newMaterial" placeholder="e.g. Glass, Corrugated"></div>
+        <div class="field"><label class="field-label">Dimensions</label><input type="text" id="newDimensions" placeholder="e.g. 4x6 in"></div>
+      </div>
+      <div class="field-row single">
+        <div class="field"><label class="field-label">Supplier Name</label><input type="text" id="newSupplier" placeholder="e.g. Lucas Consulting LLC"></div>
+      </div>
+      <div class="field-row single">
+        <div class="field"><label class="field-label">Payment Terms</label><input type="text" id="newPaymentTerms" placeholder="e.g. Net 60"></div>
+      </div>
+      <div class="field-row single">
+        <div class="field"><label class="field-label">Notes</label><textarea id="newNotes" rows="2" placeholder="Shipping terms, special conditions, etc."></textarea></div>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-ghost" onclick="document.getElementById('addComponentModal').classList.add('hidden')">Cancel</button>
+      <button class="btn btn-primary" onclick="addManualComponent()">Add Component</button>
+    </div>
+  </div>
+</div>
+
+<script>
+// ===================== DATA =====================
+function uid() { return 'c' + Math.random().toString(36).substr(2,9); }
+
+const DEFAULT_SUPPLIER = {
+  name: 'Lucas Consulting LLC',
+  manufacturer: '',
+  distributor: 'Lucas Consulting LLC',
+  region: 'Domestic / International',
+  contact: 'Tre Lucas',
+  phone: '',
+  email: '',
+  country: 'USA'
+};
+
+const STANDARD_PAYMENT = 'Net 60 days from receipt of invoice. Special Shipments (international, 3+ month lead time): 50% deposit to initiate production, balance due on delivery. Payment accepted via ACH, wire transfer, or credit card.';
+
+const DEFAULT_COMPONENTS = [
+  { id: uid(), partNumber:'', internalSku:'ANC-SYR-050', description:'50 Unit Syringe', category:'Med', subcategory:'Ancillary', specifications:'50 unit, 6mm, 31 gauge', material:'', dimensions:'', unitOfMeasure:'Bag', suppliers:[{...DEFAULT_SUPPLIER}], currentPrice:1.09, volumePricingTiers:[{minQty:1,maxQty:null,price:1.09}], moq:'', toolingSetupCost:'', standardLeadTime:'4 Months', paymentTerms:STANDARD_PAYMENT, shippingTerms:'DDP (special order)', alternates:[], documents:[], notes:'Special order — DDP', contractSource:'SOW #4 (3.19.26)' },
+  { id: uid(), partNumber:'', internalSku:'ANC-SYR-100', description:'100 Unit Syringe', category:'Med', subcategory:'Ancillary', specifications:'100 unit, 6mm, 31 gauge', material:'', dimensions:'', unitOfMeasure:'Bag', suppliers:[{...DEFAULT_SUPPLIER}], currentPrice:1.09, volumePricingTiers:[{minQty:1,maxQty:null,price:1.09}], moq:'', toolingSetupCost:'', standardLeadTime:'2 Weeks', paymentTerms:STANDARD_PAYMENT, shippingTerms:'DDP (usually in stock, landed)', alternates:[], documents:[], notes:'Usually in stock, landed', contractSource:'SOW #4 (3.19.26)' },
+  { id: uid(), partNumber:'', internalSku:'PKG-BAG-002', description:'Thermal Bag INTL 2 Sided', category:'Med', subcategory:'Packaging', specifications:'', material:'', dimensions:'', unitOfMeasure:'Bag', suppliers:[{...DEFAULT_SUPPLIER}], currentPrice:1.57, volumePricingTiers:[{minQty:500000,maxQty:null,price:1.57}], moq:'500,000', toolingSetupCost:'', standardLeadTime:'5 Months', paymentTerms:STANDARD_PAYMENT, shippingTerms:'DDP, freight not included', alternates:[], documents:[], notes:'International', contractSource:'SOW #4 (3.19.26)' },
+  { id: uid(), partNumber:'', internalSku:'PKG-BAG-912', description:'Cold Keepers 9x12 Thermal Bag USA', category:'Med', subcategory:'Packaging', specifications:'9x12 in', material:'', dimensions:'9x12 in', unitOfMeasure:'Bag', suppliers:[{...DEFAULT_SUPPLIER}], currentPrice:2.20, volumePricingTiers:[{minQty:1,maxQty:null,price:2.20}], moq:'', toolingSetupCost:'', standardLeadTime:'1 Month', paymentTerms:STANDARD_PAYMENT, shippingTerms:'Domestic', alternates:[], documents:[], notes:'Domestic emergency supplier', contractSource:'SOW #4 (3.19.26)' },
+  { id: uid(), partNumber:'', internalSku:'PKG-BOX-001', description:'Brown Corrugate Box — GLP', category:'Med', subcategory:'Packaging', specifications:'', material:'Corrugated', dimensions:'', unitOfMeasure:'Box', suppliers:[{...DEFAULT_SUPPLIER}], currentPrice:0.49, volumePricingTiers:[{minQty:1,maxQty:null,price:0.49}], moq:'', toolingSetupCost:'', standardLeadTime:'2 Months', paymentTerms:STANDARD_PAYMENT, shippingTerms:'', alternates:[], documents:[], notes:'', contractSource:'SOW #4 (3.19.26)' },
+  { id: uid(), partNumber:'', internalSku:'PKG-RET-002', description:'Blue Rett "More Than Meds" Box', category:'Med', subcategory:'Packaging / Retail', specifications:'', material:'', dimensions:'', unitOfMeasure:'Box', suppliers:[{...DEFAULT_SUPPLIER}], currentPrice:1.16, volumePricingTiers:[{minQty:500000,maxQty:null,price:1.16},{minQty:250000,maxQty:499999,price:1.20},{minQty:1,maxQty:249999,price:1.25}], moq:'500,000 (preferred)', toolingSetupCost:'', standardLeadTime:'2 Months', paymentTerms:STANDARD_PAYMENT, shippingTerms:'', alternates:[], documents:[], notes:'Volume pricing: 500k+ @ $1.16, 250k–499k @ $1.20, <250k @ $1.25', contractSource:'SOW #4 (3.19.26)' },
+  { id: uid(), partNumber:'', internalSku:'PKG-BLS-001', description:'Orange Blister Box + Tray 2ml', category:'Med', subcategory:'Packaging', specifications:'2ml', material:'', dimensions:'', unitOfMeasure:'Box + Tray', suppliers:[{...DEFAULT_SUPPLIER}], currentPrice:0.34, volumePricingTiers:[{minQty:500000,maxQty:null,price:0.34}], moq:'500,000', toolingSetupCost:'', standardLeadTime:'5 Months', paymentTerms:STANDARD_PAYMENT, shippingTerms:'', alternates:[], documents:[], notes:'', contractSource:'SOW #4 (3.19.26)' },
+  { id: uid(), partNumber:'', internalSku:'PKG-BLS-002', description:'Orange Blister Box + Tray 10ml', category:'Med', subcategory:'Packaging', specifications:'10ml', material:'', dimensions:'', unitOfMeasure:'Box + Tray', suppliers:[{...DEFAULT_SUPPLIER}], currentPrice:0.34, volumePricingTiers:[{minQty:500000,maxQty:null,price:0.34}], moq:'500,000', toolingSetupCost:'', standardLeadTime:'5 Months', paymentTerms:STANDARD_PAYMENT, shippingTerms:'', alternates:[], documents:[], notes:'', contractSource:'SOW #4 (3.19.26)' },
+  { id: uid(), partNumber:'', internalSku:'PKG-MLR-001', description:'Noom Bubble Mailer Oral Meds', category:'Med', subcategory:'Packaging', specifications:'', material:'', dimensions:'', unitOfMeasure:'Bag', suppliers:[{...DEFAULT_SUPPLIER}], currentPrice:0.53, volumePricingTiers:[{minQty:50000,maxQty:null,price:0.53}], moq:'50,000', toolingSetupCost:'', standardLeadTime:'1 Month', paymentTerms:STANDARD_PAYMENT, shippingTerms:'Domestic', alternates:[], documents:[], notes:'', contractSource:'SOW #4 (3.19.26)' },
+  { id: uid(), partNumber:'', internalSku:'COL-GLP-046', description:'4x6 How To Measure Your Dose Card', category:'Med', subcategory:'Collateral', specifications:'4x6 in', material:'', dimensions:'4x6 in', unitOfMeasure:'Card', suppliers:[{...DEFAULT_SUPPLIER}], currentPrice:0.08, volumePricingTiers:[{minQty:50000,maxQty:null,price:0.08}], moq:'50,000', toolingSetupCost:'', standardLeadTime:'3 Weeks', paymentTerms:STANDARD_PAYMENT, shippingTerms:'Domestic', alternates:[], documents:[], notes:'', contractSource:'SOW #4 (3.19.26)' },
+  { id: uid(), partNumber:'', internalSku:'ANC-DRM-060', description:'Secure Packer 60 Dram', category:'Med', subcategory:'Ancillary', specifications:'60 dram', material:'', dimensions:'', unitOfMeasure:'Dram', suppliers:[{...DEFAULT_SUPPLIER}], currentPrice:0.43, volumePricingTiers:[{minQty:1,maxQty:null,price:0.43}], moq:'', toolingSetupCost:'', standardLeadTime:'4 Weeks', paymentTerms:STANDARD_PAYMENT, shippingTerms:'Domestic', alternates:[], documents:[], notes:'', contractSource:'SOW #4 (3.19.26)' },
+  { id: uid(), partNumber:'', internalSku:'ANC-DRM-020', description:'Secure Packer 20 Dram', category:'Med', subcategory:'Ancillary', specifications:'20 dram', material:'', dimensions:'', unitOfMeasure:'Dram', suppliers:[{...DEFAULT_SUPPLIER}], currentPrice:0.43, volumePricingTiers:[{minQty:1,maxQty:null,price:0.43}], moq:'', toolingSetupCost:'', standardLeadTime:'5 Weeks', paymentTerms:STANDARD_PAYMENT, shippingTerms:'Domestic', alternates:[], documents:[], notes:'', contractSource:'SOW #4 (3.19.26)' },
+  { id: uid(), partNumber:'', internalSku:'ANC-DRM-040', description:'Secure Packer 40 Dram', category:'Med', subcategory:'Ancillary', specifications:'40 dram', material:'', dimensions:'', unitOfMeasure:'Dram', suppliers:[{...DEFAULT_SUPPLIER}], currentPrice:0.43, volumePricingTiers:[{minQty:1,maxQty:null,price:0.43}], moq:'', toolingSetupCost:'', standardLeadTime:'6 Weeks', paymentTerms:STANDARD_PAYMENT, shippingTerms:'Domestic', alternates:[], documents:[], notes:'', contractSource:'SOW #4 (3.19.26)' },
+  { id: uid(), partNumber:'', internalSku:'ANC-CAP-001', description:'Secure Packer Custom Cap', category:'Med', subcategory:'Ancillary', specifications:'', material:'', dimensions:'', unitOfMeasure:'Cap', suppliers:[{...DEFAULT_SUPPLIER}], currentPrice:0.11, volumePricingTiers:[{minQty:50000,maxQty:null,price:0.11}], moq:'50,000', toolingSetupCost:'', standardLeadTime:'3 Months', paymentTerms:STANDARD_PAYMENT, shippingTerms:'', alternates:[], documents:[], notes:'', contractSource:'SOW #4 (3.19.26)' },
+  { id: uid(), partNumber:'', internalSku:'ANC-ICE-16F', description:'Fidelity Ice 16 oz', category:'Med', subcategory:'Ancillary', specifications:'16 oz', material:'', dimensions:'16 oz', unitOfMeasure:'Pack', suppliers:[{...DEFAULT_SUPPLIER}], currentPrice:0.37, volumePricingTiers:[{minQty:1,maxQty:null,price:0.37}], moq:'Full Truck Load', toolingSetupCost:'', standardLeadTime:'2 Weeks', paymentTerms:STANDARD_PAYMENT, shippingTerms:'Domestic', alternates:[], documents:[], notes:'Domestic — price before shipping to freeze facility', contractSource:'SOW #4 (3.19.26)' },
+  { id: uid(), partNumber:'', internalSku:'ANC-ICE-16C', description:'Creative Ice 16 oz', category:'Med', subcategory:'Ancillary', specifications:'16 oz', material:'', dimensions:'16 oz', unitOfMeasure:'Pack', suppliers:[{...DEFAULT_SUPPLIER}], currentPrice:0.45, volumePricingTiers:[{minQty:1,maxQty:null,price:0.45}], moq:'Full Truck Load', toolingSetupCost:'', standardLeadTime:'3 Weeks', paymentTerms:STANDARD_PAYMENT, shippingTerms:'DDP, before freight', alternates:[], documents:[], notes:'DDP, before freight', contractSource:'SOW #4 (3.19.26)' },
+  { id: uid(), partNumber:'', internalSku:'ANC-SUP-BOT', description:'Supplement Frosted Glass Bottle', category:'Supplements', subcategory:'Packaging', specifications:'Frosted glass', material:'Glass', dimensions:'', unitOfMeasure:'Bottle', suppliers:[{...DEFAULT_SUPPLIER}], currentPrice:2.18, volumePricingTiers:[{minQty:100000,maxQty:null,price:2.18}], moq:'100,000', toolingSetupCost:'', standardLeadTime:'5 Months', paymentTerms:STANDARD_PAYMENT, shippingTerms:'DDP, before freight', alternates:[], documents:[], notes:'International — DDP before freight', contractSource:'SOW #4 (3.19.26)' },
+  { id: uid(), partNumber:'', internalSku:'PKG-SUP-BOX', description:'Supplement Collapsible Box', category:'Supplements', subcategory:'Packaging', specifications:'Collapsible', material:'', dimensions:'', unitOfMeasure:'Box', suppliers:[{...DEFAULT_SUPPLIER}], currentPrice:2.39, volumePricingTiers:[{minQty:100000,maxQty:null,price:2.39}], moq:'100,000', toolingSetupCost:'', standardLeadTime:'5 Months', paymentTerms:STANDARD_PAYMENT, shippingTerms:'International — tariffs/freight not included', alternates:[], documents:[], notes:'International — tariffs and freight not included', contractSource:'SOW #4 (3.19.26)' },
+  { id: uid(), partNumber:'', internalSku:'COL-GLP-001', description:'GLP1 Booklet — Microdose + Personalized Dose', category:'Med', subcategory:'Collateral', specifications:'4x6 in, 16 Page Self Cover, 100# Gloss text, No UV, 4/4 Full Color Both Sides', material:'100# Gloss text', dimensions:'4x6 in', unitOfMeasure:'Booklet', suppliers:[{...DEFAULT_SUPPLIER}], currentPrice:0.55, volumePricingTiers:[{minQty:500000,maxQty:null,price:0.27},{minQty:100000,maxQty:499999,price:0.33},{minQty:2500,maxQty:99999,price:0.55}], moq:'2,500', toolingSetupCost:'', standardLeadTime:'2 Weeks (2,500 qty) – 3 Months (500,000 qty)', paymentTerms:STANDARD_PAYMENT, shippingTerms:'Domestic', alternates:[], documents:[], notes:'Pricing varies by quantity tier. See volume pricing.', contractSource:'SOW #4 (3.19.26)' },
+  { id: uid(), partNumber:'', internalSku:'COL-PHB-TMC', description:'Proactive Health Booklet — TMC', category:'Med', subcategory:'Collateral', specifications:'4x6 in, 16 Page Self Cover, 100# Gloss text, No UV, 4/4 Full Color Both Sides', material:'100# Gloss text', dimensions:'4x6 in', unitOfMeasure:'Booklet', suppliers:[{...DEFAULT_SUPPLIER}], currentPrice:0.55, volumePricingTiers:[{minQty:500000,maxQty:null,price:0.27},{minQty:100000,maxQty:499999,price:0.33},{minQty:2500,maxQty:99999,price:0.55}], moq:'2,500', toolingSetupCost:'', standardLeadTime:'2 Weeks – 3 Months (by qty)', paymentTerms:STANDARD_PAYMENT, shippingTerms:'Domestic', alternates:[], documents:[], notes:'', contractSource:'SOW #4 (3.19.26)' },
+  { id: uid(), partNumber:'', internalSku:'COL-LIR-001', description:'Liraglutide Booklet', category:'Med', subcategory:'Collateral', specifications:'4x6 in, 16 Page Self Cover, 100# Gloss text, No UV, 4/4 Full Color Both Sides', material:'100# Gloss text', dimensions:'4x6 in', unitOfMeasure:'Booklet', suppliers:[{...DEFAULT_SUPPLIER}], currentPrice:0.55, volumePricingTiers:[{minQty:500000,maxQty:null,price:0.27},{minQty:100000,maxQty:499999,price:0.33},{minQty:2500,maxQty:99999,price:0.55}], moq:'2,500', toolingSetupCost:'', standardLeadTime:'2 Weeks – 3 Months (by qty)', paymentTerms:STANDARD_PAYMENT, shippingTerms:'Domestic', alternates:[], documents:[], notes:'', contractSource:'SOW #4 (3.19.26)' },
+  { id: uid(), partNumber:'', internalSku:'COL-HRT-001', description:'HRT Booklet', category:'Med', subcategory:'Collateral', specifications:'4x6 in, 16 Page Self Cover, 100# Gloss text, No UV, 4/4 Full Color Both Sides', material:'100# Gloss text', dimensions:'4x6 in', unitOfMeasure:'Booklet', suppliers:[{...DEFAULT_SUPPLIER}], currentPrice:0.55, volumePricingTiers:[{minQty:500000,maxQty:null,price:0.27},{minQty:100000,maxQty:499999,price:0.33},{minQty:2500,maxQty:99999,price:0.55}], moq:'2,500', toolingSetupCost:'', standardLeadTime:'2 Weeks – 3 Months (by qty)', paymentTerms:STANDARD_PAYMENT, shippingTerms:'Domestic', alternates:[], documents:[], notes:'', contractSource:'SOW #4 (3.19.26)' },
+  { id: uid(), partNumber:'', internalSku:'COL-OPT-001', description:'Optio GLP1 Booklet', category:'Med', subcategory:'Collateral', specifications:'4x6 in, 16 Page Self Cover, 100# Gloss text, No UV, 4/4 Full Color Both Sides', material:'100# Gloss text', dimensions:'4x6 in', unitOfMeasure:'Booklet', suppliers:[{...DEFAULT_SUPPLIER}], currentPrice:0.55, volumePricingTiers:[{minQty:500000,maxQty:null,price:0.27},{minQty:100000,maxQty:499999,price:0.33},{minQty:2500,maxQty:99999,price:0.55}], moq:'2,500', toolingSetupCost:'', standardLeadTime:'2 Weeks – 3 Months (by qty)', paymentTerms:STANDARD_PAYMENT, shippingTerms:'Domestic', alternates:[], documents:[], notes:'', contractSource:'SOW #4 (3.19.26)' },
+  { id: uid(), partNumber:'', internalSku:'COL-PHB-OPT', description:'Proactive Health Booklet — Optio', category:'Med', subcategory:'Collateral', specifications:'4x6 in, 16 Page Self Cover, 100# Gloss text, No UV, 4/4 Full Color Both Sides', material:'100# Gloss text', dimensions:'4x6 in', unitOfMeasure:'Booklet', suppliers:[{...DEFAULT_SUPPLIER}], currentPrice:0.55, volumePricingTiers:[{minQty:500000,maxQty:null,price:0.27},{minQty:100000,maxQty:499999,price:0.33},{minQty:2500,maxQty:99999,price:0.55}], moq:'2,500', toolingSetupCost:'', standardLeadTime:'2 Weeks – 3 Months (by qty)', paymentTerms:STANDARD_PAYMENT, shippingTerms:'Domestic', alternates:[], documents:[], notes:'', contractSource:'SOW #4 (3.19.26)' },
+  { id: uid(), partNumber:'', internalSku:'COL-MET-001', description:'Metformin Booklet', category:'Med', subcategory:'Collateral', specifications:'4x6 in, 16 Page Self Cover, 100# Gloss text, No UV, 4/4 Full Color Both Sides', material:'100# Gloss text', dimensions:'4x6 in', unitOfMeasure:'Booklet', suppliers:[{...DEFAULT_SUPPLIER}], currentPrice:0.55, volumePricingTiers:[{minQty:500000,maxQty:null,price:0.27},{minQty:100000,maxQty:499999,price:0.33},{minQty:2500,maxQty:99999,price:0.55}], moq:'2,500', toolingSetupCost:'', standardLeadTime:'2 Weeks – 3 Months (by qty)', paymentTerms:STANDARD_PAYMENT, shippingTerms:'Domestic', alternates:[], documents:[], notes:'', contractSource:'SOW #4 (3.19.26)' },
+  { id: uid(), partNumber:'', internalSku:'COL-TIR-001', description:'Tirzepatide Booklet', category:'Med', subcategory:'Collateral', specifications:'4x6 in, 16 Page Self Cover, 100# Gloss text, No UV, 4/4 Full Color Both Sides', material:'100# Gloss text', dimensions:'4x6 in', unitOfMeasure:'Booklet', suppliers:[{...DEFAULT_SUPPLIER}], currentPrice:0.55, volumePricingTiers:[{minQty:500000,maxQty:null,price:0.27},{minQty:100000,maxQty:499999,price:0.33},{minQty:2500,maxQty:99999,price:0.55}], moq:'2,500', toolingSetupCost:'', standardLeadTime:'2 Weeks – 3 Months (by qty)', paymentTerms:STANDARD_PAYMENT, shippingTerms:'Domestic', alternates:[], documents:[], notes:'', contractSource:'SOW #4 (3.19.26)' }
+];
+
+// ===================== STATE =====================
+let appData = { components: [] };
+let state = {
+  selectedId: null,
+  activeTab: 'overview',
+  editMode: false,
+  editBuffer: null,
+  categoryFilter: '',
+  subcategoryFilter: '',
+  searchQuery: '',
+  sortField: 'description',
+  sidebarCategory: ''
+};
+let parsedComponents = [];
+
+// ===================== INIT =====================
+function init() {
+  const saved = localStorage.getItem('componentMasterData');
+  if (saved) {
+    try {
+      appData = JSON.parse(saved);
+      // Migrate: rename "Supplement" → "Supplements"
+      appData.components.forEach(c => { if (c.category === 'Supplement') c.category = 'Supplements'; });
+      save();
+    }
+    catch(e) { appData = { components: JSON.parse(JSON.stringify(DEFAULT_COMPONENTS)) }; }
+  } else {
+    appData = { components: JSON.parse(JSON.stringify(DEFAULT_COMPONENTS)) };
+  }
+  renderAll();
+}
+
+function save() {
+  localStorage.setItem('componentMasterData', JSON.stringify(appData));
+}
+
+// ===================== RENDER =====================
+function renderAll() {
+  renderStats();
+  renderSidebar();
+  renderTable();
+  if (state.selectedId) renderPanel();
+}
+
+function renderStats() {
+  const comps = appData.components;
+  document.getElementById('statComponents').textContent = comps.length;
+  const cats = new Set(comps.map(c => c.category));
+  document.getElementById('statCategories').textContent = cats.size;
+  const sups = new Set(comps.flatMap(c => c.suppliers.map(s => s.name)).filter(Boolean));
+  document.getElementById('statSuppliers').textContent = sups.size || 1;
+  const sources = new Set(comps.map(c => c.contractSource).filter(Boolean));
+  document.getElementById('statSources').textContent = sources.size;
+}
+
+function renderSidebar() {
+  const cats = {};
+  appData.components.forEach(c => {
+    if (!cats[c.category]) cats[c.category] = 0;
+    cats[c.category]++;
+  });
+  const catFilter = document.getElementById('categoryFilter');
+  const existing = new Set([...catFilter.options].map(o => o.value));
+  Object.keys(cats).forEach(cat => {
+    if (!existing.has(cat)) {
+      const opt = document.createElement('option');
+      opt.value = cat; opt.textContent = cat;
+      catFilter.appendChild(opt);
+    }
+  });
+  const sidebar = document.getElementById('sidebarCategories');
+  let html = `<div class="sidebar-item ${!state.sidebarCategory ? 'active' : ''}" onclick="setSidebarCat('')">All Components <span class="sidebar-count">${appData.components.length}</span></div>`;
+  Object.entries(cats).forEach(([cat, count]) => {
+    html += `<div class="sidebar-item ${state.sidebarCategory === cat ? 'active' : ''}" onclick="setSidebarCat('${cat}')">${cat} <span class="sidebar-count">${count}</span></div>`;
+  });
+  sidebar.innerHTML = html;
+  const subs = {};
+  appData.components.forEach(c => { if (c.subcategory) { subs[c.subcategory] = (subs[c.subcategory]||0)+1; } });
+  const subSidebar = document.getElementById('sidebarSubcategories');
+  let subHtml = `<div class="sidebar-item ${!state.subcategoryFilter ? 'active' : ''}" style="font-size:12px;" onclick="setSubcategoryFilter('')">All <span class="sidebar-count">${appData.components.length}</span></div>`;
+  Object.entries(subs).forEach(([sub, count]) => {
+    subHtml += `<div class="sidebar-item ${state.subcategoryFilter === sub ? 'active' : ''}" style="font-size:12px;padding-left:20px;" onclick="setSubcategoryFilter('${sub}')">${sub} <span class="sidebar-count">${count}</span></div>`;
+  });
+  subSidebar.innerHTML = subHtml;
+}
+
+// Convert a lead time string to a days display string
+function leadTimeToDays(str) {
+  if (!str) return '—';
+  str = str.trim();
+  // If it's already a number, append days
+  if (/^\d+$/.test(str)) return str + ' days';
+  // Handle ranges like "2 Weeks – 3 Months (by qty)"
+  if (str.toLowerCase().includes('–') || str.toLowerCase().includes('-')) {
+    const parts = str.split(/[–-]/);
+    const a = parseSingleLT(parts[0].trim());
+    const b = parts[1] ? parseSingleLT(parts[1].trim().replace(/\(.*\)/,'').trim()) : null;
+    if (a && b) return `${a}–${b} days`;
+    if (a) return `${a}+ days`;
+  }
+  const days = parseSingleLT(str);
+  return days ? `${days} days` : str;
+}
+
+function parseSingleLT(s) {
+  s = s.toLowerCase().replace(/[~≈]/g,'').trim();
+  const m = s.match(/^(\d+(?:\.\d+)?)\s*(day|week|month|year)/);
+  if (!m) return null;
+  const n = parseFloat(m[1]);
+  const unit = m[2];
+  if (unit.startsWith('day'))   return Math.round(n);
+  if (unit.startsWith('week'))  return Math.round(n * 7);
+  if (unit.startsWith('month')) return Math.round(n * 30);
+  if (unit.startsWith('year'))  return Math.round(n * 365);
+  return null;
+}
+
+function getFilteredComponents() {
+  let comps = [...appData.components];
+  const q = state.searchQuery.toLowerCase().trim();
+  const cat = state.categoryFilter || state.sidebarCategory;
+  if (cat) comps = comps.filter(c => c.category === cat);
+  if (state.subcategoryFilter) comps = comps.filter(c => c.subcategory === state.subcategoryFilter);
+  if (q) comps = comps.filter(c =>
+    c.description.toLowerCase().includes(q) ||
+    c.internalSku.toLowerCase().includes(q) ||
+    c.category.toLowerCase().includes(q) ||
+    c.subcategory.toLowerCase().includes(q) ||
+    c.specifications.toLowerCase().includes(q) ||
+    (c.notes||'').toLowerCase().includes(q) ||
+    c.suppliers.some(s => s.name.toLowerCase().includes(q))
+  );
+  const sf = state.sortField;
+  comps.sort((a,b) => {
+    if (sf === 'sku') return a.internalSku.localeCompare(b.internalSku);
+    if (sf === 'price_asc') return a.currentPrice - b.currentPrice;
+    if (sf === 'price_desc') return b.currentPrice - a.currentPrice;
+    if (sf === 'leadtime') return a.standardLeadTime.localeCompare(b.standardLeadTime);
+    return a.description.localeCompare(b.description);
+  });
+  return comps;
+}
+
+function renderTable() {
+  const comps = getFilteredComponents();
+  document.getElementById('resultCount').textContent = `${comps.length} component${comps.length !== 1 ? 's' : ''}`;
+  const tbody = document.getElementById('componentTableBody');
+  if (!comps.length) {
+    tbody.innerHTML = '';
+    document.getElementById('noResults').classList.remove('hidden');
+    return;
+  }
+  document.getElementById('noResults').classList.add('hidden');
+  tbody.innerHTML = comps.map(c => {
+    const catClass = c.category === 'Supplements' ? 'cat-supplement' : c.category === 'Med' ? 'cat-med' : 'cat-ancillary';
+    const price = c.currentPrice ? `$${Number(c.currentPrice).toFixed(2)}` : '—';
+    const hasTiers = c.volumePricingTiers && c.volumePricingTiers.length > 1;
+    const supplierName = c.suppliers && c.suppliers[0] ? c.suppliers[0].name : '—';
+    const isSelected = c.id === state.selectedId;
+    return `<tr class="component-row ${isSelected ? 'selected' : ''}" onclick="selectComponent('${c.id}')">
+      <td><span class="sku-badge">${c.internalSku}</span></td>
+      <td style="font-weight:500;max-width:200px;"><div style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${c.description}</div>${c.subcategory ? `<div style="font-size:11px;color:var(--text-muted);">${c.subcategory}</div>` : ''}</td>
+      <td><span class="cat-badge ${catClass}">${c.category}</span></td>
+      <td style="color:var(--text-muted);font-size:12px;">${c.unitOfMeasure||'—'}</td>
+      <td style="color:var(--text-muted);font-size:12px;">${c.moq||'—'}</td>
+      <td class="price-cell">${price}${hasTiers ? '<span class="tiers-pill">TIERS</span>' : ''}</td>
+      <td class="lead-cell">${leadTimeToDays(c.standardLeadTime)}</td>
+      <td style="font-size:12px;color:var(--text-muted);max-width:130px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${supplierName}</td>
+      <td onclick="event.stopPropagation()"><button class="btn btn-xs" style="background:var(--noom-blueberry);color:white;white-space:nowrap;" onclick="openAndEdit('${c.id}')">✎ Edit</button></td>
+    </tr>`;
+  }).join('');
+}
+
+// ===================== PANEL =====================
+function selectComponent(id) {
+  state.selectedId = id;
+  state.activeTab = 'overview';
+  document.getElementById('detailPanel').classList.remove('hidden');
+  document.getElementById('selectHint').style.display = 'none';
+  renderTable();
+  renderPanel();
+}
+
+function closePanel() {
+  state.selectedId = null;
+  document.getElementById('detailPanel').classList.add('hidden');
+  if (state.editMode) cancelEdit();
+  renderTable();
+}
+
+function getComp() {
+  return appData.components.find(c => c.id === state.selectedId);
+}
+
+function renderPanel() {
+  const comp = state.editMode && state.editBuffer ? state.editBuffer : getComp();
+  if (!comp) return;
+  document.getElementById('panelTitle').textContent = comp.description;
+  document.getElementById('panelSku').textContent = comp.internalSku;
+  document.getElementById('panelSource').textContent = comp.contractSource || '';
+  updateTabBar();
+  renderActiveTab(comp);
+  const editBtn = document.getElementById('panelEditBtn');
+  if (state.editMode) {
+    editBtn.textContent = '— Editing';
+    editBtn.style.background = 'var(--noom-blueberry)';
+    editBtn.style.opacity = '0.6';
+    editBtn.style.cursor = 'default';
+    editBtn.onclick = null;
+  } else {
+    editBtn.textContent = '✎ Edit';
+    editBtn.style.background = 'var(--noom-blueberry)';
+    editBtn.style.opacity = '1';
+    editBtn.style.cursor = 'pointer';
+    editBtn.onclick = toggleEditMode;
+  }
+}
+
+function updateTabBar() {
+  const tabs = document.querySelectorAll('.tab');
+  const tabNames = ['overview','pricing','suppliers','leadtime','alternates','documents'];
+  tabs.forEach((t, i) => {
+    t.classList.toggle('active', tabNames[i] === state.activeTab);
+  });
+}
+
+function switchTab(tab) {
+  state.activeTab = tab;
+  updateTabBar();
+  const comp = state.editMode && state.editBuffer ? state.editBuffer : getComp();
+  if (comp) renderActiveTab(comp);
+}
+
+function renderActiveTab(comp) {
+  const body = document.getElementById('panelBody');
+  if (state.activeTab === 'overview') body.innerHTML = renderOverviewTab(comp);
+  else if (state.activeTab === 'pricing') body.innerHTML = renderPricingTab(comp);
+  else if (state.activeTab === 'suppliers') body.innerHTML = renderSuppliersTab(comp);
+  else if (state.activeTab === 'leadtime') body.innerHTML = renderLeadTimeTab(comp);
+  else if (state.activeTab === 'alternates') body.innerHTML = renderAlternatesTab(comp);
+  else if (state.activeTab === 'documents') body.innerHTML = renderDocumentsTab(comp);
+  attachPanelEvents();
+}
+
+function field(label, key, value, type='text', fullRow=false) {
+  if (!state.editMode) {
+    return `<div class="field"><label class="field-label">${label}</label><div class="field-value ${!value ? 'empty' : ''}">${value || '—'}</div></div>`;
+  }
+  if (type === 'textarea') {
+    return `<div class="field"><label class="field-label">${label}</label><textarea data-key="${key}" oninput="updateBuffer(this)">${value||''}</textarea></div>`;
+  }
+  return `<div class="field"><label class="field-label">${label}</label><input type="${type}" data-key="${key}" value="${(value||'').toString().replace(/"/g,'&quot;')}" oninput="updateBuffer(this)"></div>`;
+}
+
+function renderOverviewTab(comp) {
+  return `
+    <div class="field-group">
+      <div class="field-group-title">Part Identification</div>
+      <div class="field-row">${field('Part Number','partNumber',comp.partNumber)}${field('Internal SKU','internalSku',comp.internalSku)}</div>
+      <div class="field-row single">${field('Description','description',comp.description)}</div>
+      <div class="field-row">${field('Category','category',comp.category)}${field('Subcategory','subcategory',comp.subcategory)}</div>
+      <div class="field-row single">${field('Specifications','specifications',comp.specifications)}</div>
+      <div class="field-row">${field('Material','material',comp.material)}${field('Dimensions','dimensions',comp.dimensions)}</div>
+      <div class="field-row">${field('Unit of Measure','unitOfMeasure',comp.unitOfMeasure)}${field('Contract Source','contractSource',comp.contractSource)}</div>
+    </div>
+    <div class="field-group">
+      <div class="field-group-title">Notes</div>
+      ${field('Notes','notes',comp.notes,'textarea')}
+    </div>`;
+}
+
+function renderPricingTab(comp) {
+  const tiers = comp.volumePricingTiers || [];
+  const tiersHtml = tiers.length ? `
+    <table class="pricing-table">
+      <thead><tr><th>Min Qty</th><th>Max Qty</th><th>Unit Price</th>${state.editMode ? '<th></th>' : ''}</tr></thead>
+      <tbody>
+        ${tiers.map((t,i) => `<tr>
+          <td>${state.editMode ? `<input type="number" style="width:90px;border:1px solid var(--border);border-radius:4px;padding:4px 6px;font-size:12px;" data-tier="${i}" data-tkey="minQty" value="${t.minQty||''}" oninput="updateTier(this)">` : (t.minQty ? t.minQty.toLocaleString() : '1')}</td>
+          <td>${state.editMode ? `<input type="number" style="width:90px;border:1px solid var(--border);border-radius:4px;padding:4px 6px;font-size:12px;" data-tier="${i}" data-tkey="maxQty" value="${t.maxQty||''}" oninput="updateTier(this)" placeholder="No limit">` : (t.maxQty ? t.maxQty.toLocaleString() : 'No limit')}</td>
+          <td style="font-weight:600;">${state.editMode ? `<input type="number" step="0.001" style="width:90px;border:1px solid var(--border);border-radius:4px;padding:4px 6px;font-size:12px;" data-tier="${i}" data-tkey="price" value="${t.price||''}" oninput="updateTier(this)">` : `$${Number(t.price).toFixed(2)}`}</td>
+          ${state.editMode ? `<td><button class="btn btn-xs btn-danger" onclick="removeTier(${i})">✕</button></td>` : ''}
+        </tr>`).join('')}
+      </tbody>
+    </table>` : `<div style="color:var(--text-muted);font-size:13px;padding:10px 0;">No pricing tiers defined.</div>`;
+
+  return `
+    <div class="field-group">
+      <div class="field-group-title">Pricing</div>
+      <div class="field-row">${field('Current / Base Price ($)','currentPrice',comp.currentPrice,'number')}${field('MOQ','moq',comp.moq)}</div>
+      <div class="field-row single">${field('Tooling / Setup Cost','toolingSetupCost',comp.toolingSetupCost)}</div>
+    </div>
+    <div class="field-group">
+      <div class="field-group-title">Volume Pricing Tiers</div>
+      ${tiersHtml}
+      ${state.editMode ? `<button class="section-add-btn" onclick="addTier()">+ Add Pricing Tier</button>` : ''}
+    </div>`;
+}
+
+function renderSuppliersTab(comp) {
+  const suppliers = comp.suppliers || [];
+  const cardsHtml = suppliers.map((s,i) => `
+    <div class="supplier-card">
+      <div class="supplier-card-header">
+        <div class="supplier-name-badge">
+          <div class="supplier-avatar">${(s.name||'S').charAt(0).toUpperCase()}</div>
+          <span class="supplier-name">${s.name || 'Supplier ' + (i+1)}</span>
+        </div>
+        ${state.editMode ? `<button class="btn btn-xs btn-danger" onclick="removeSupplier(${i})">Remove</button>` : ''}
+      </div>
+      <div class="supplier-fields">
+        ${supplierField('Supplier Name','name',s.name,i)}
+        ${supplierField('Manufacturer','manufacturer',s.manufacturer,i)}
+        ${supplierField('Distributor','distributor',s.distributor,i)}
+        ${supplierField('Region / Country','region',s.region,i)}
+        ${supplierField('Contact Person','contact',s.contact,i)}
+        ${supplierField('Phone','phone',s.phone,i)}
+        ${supplierField('Email','email',s.email,i)}
+        ${supplierField('Country','country',s.country,i)}
+      </div>
+    </div>`).join('');
+
+  return `
+    <div class="field-group">
+      <div class="field-group-title">Supplier / Vendor Information</div>
+      ${cardsHtml || '<div style="color:var(--text-muted);font-size:13px;">No suppliers defined.</div>'}
+      ${state.editMode ? `<button class="section-add-btn" onclick="addSupplier()">+ Add Supplier</button>` : ''}
+    </div>`;
+}
+
+function supplierField(label, key, value, supIdx) {
+  if (!state.editMode) {
+    return `<div class="field"><label class="field-label">${label}</label><div class="field-value ${!value ? 'empty' : ''}">${value||'—'}</div></div>`;
+  }
+  return `<div class="field"><label class="field-label">${label}</label><input type="text" data-sup="${supIdx}" data-skey="${key}" value="${(value||'').replace(/"/g,'&quot;')}" oninput="updateSupplier(this)"></div>`;
+}
+
+function renderLeadTimeTab(comp) {
+  const daysDisplay = leadTimeToDays(comp.standardLeadTime);
+  return `
+    <div class="field-group">
+      <div class="field-group-title">Lead Time</div>
+      <div style="background:linear-gradient(135deg,#edf6e0,#e6f2f3);border:1px solid var(--noom-mint);border-radius:var(--radius);padding:16px;margin-bottom:14px;display:flex;align-items:center;gap:16px;">
+        <div style="text-align:center;padding:0 16px;border-right:1px solid var(--noom-mint);">
+          <div style="font-size:28px;font-weight:800;color:var(--noom-kale);line-height:1;letter-spacing:-0.03em;">${daysDisplay.replace(' days','')}</div>
+          <div style="font-size:10px;font-weight:600;color:var(--noom-kale);text-transform:uppercase;letter-spacing:0.08em;margin-top:2px;">days</div>
+        </div>
+        <div>
+          <div style="font-size:11px;font-weight:600;color:var(--text-muted);text-transform:uppercase;letter-spacing:0.06em;">Standard Lead Time</div>
+          <div style="font-size:14px;color:var(--text);margin-top:2px;">${comp.standardLeadTime||'—'}</div>
+        </div>
+      </div>
+      ${field('Edit Lead Time (e.g. "3 months", "6 weeks")','standardLeadTime',comp.standardLeadTime)}
+    </div>
+    <div class="field-group">
+      <div class="field-group-title">Payment Terms</div>
+      ${state.editMode
+        ? `<div class="field"><label class="field-label">Payment Terms</label><textarea data-key="paymentTerms" oninput="updateBuffer(this)" rows="4">${comp.paymentTerms||''}</textarea></div>`
+        : `<div class="payment-terms-box"><div class="terms-label">Payment Terms</div><div class="terms-value">${comp.paymentTerms||'—'}</div></div>`}
+    </div>
+    <div class="field-group">
+      <div class="field-group-title">Shipping Terms</div>
+      ${field('Shipping / Incoterms','shippingTerms',comp.shippingTerms)}
+    </div>`;
+}
+
+function renderAlternatesTab(comp) {
+  const alts = comp.alternates || [];
+  const altsHtml = alts.map((a,i) => `
+    <div class="alternate-card">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+        <strong style="font-size:13px;">${a.description || 'Alternate ' + (i+1)}</strong>
+        ${state.editMode ? `<button class="btn btn-xs btn-danger" onclick="removeAlternate(${i})">Remove</button>` : ''}
+      </div>
+      <div class="alternate-fields">
+        ${altField('Description','description',a.description,i)}
+        ${altField('SKU / Part #','sku',a.sku,i)}
+        ${altField('Manufacturer','manufacturer',a.manufacturer,i)}
+        ${altField('Compatibility','compatibility',a.compatibility,i)}
+        ${altField('Approval Status','approvalStatus',a.approvalStatus,i)}
+        ${altField('Notes','notes',a.notes,i)}
+      </div>
+    </div>`).join('');
+
+  return `
+    <div class="field-group">
+      <div class="field-group-title">Approved Alternates &amp; Cross References</div>
+      ${altsHtml || '<div style="color:var(--text-muted);font-size:13px;padding:8px 0;">No alternate parts defined.</div>'}
+      ${state.editMode ? `<button class="section-add-btn" onclick="addAlternate()">+ Add Alternate / Cross Reference</button>` : ''}
+    </div>`;
+}
+
+function altField(label, key, value, altIdx) {
+  if (!state.editMode) {
+    return `<div class="field"><label class="field-label">${label}</label><div class="field-value ${!value ? 'empty' : ''}">${value||'—'}</div></div>`;
+  }
+  return `<div class="field"><label class="field-label">${label}</label><input type="text" data-alt="${altIdx}" data-akey="${key}" value="${(value||'').replace(/"/g,'&quot;')}" oninput="updateAlternate(this)"></div>`;
+}
+
+function renderDocumentsTab(comp) {
+  const docs = comp.documents || [];
+  const typeBadge = (t) => {
+    const map = { drawing:'doc-type-drawing', spec:'doc-type-spec', packaging:'doc-type-pkg', other:'doc-type-other' };
+    return map[t] || 'doc-type-other';
+  };
+  const iconClass = (name) => {
+    if (!name) return 'other';
+    const ext = name.split('.').pop().toLowerCase();
+    if (ext === 'pdf') return 'pdf';
+    if (['png','jpg','jpeg','gif','svg'].includes(ext)) return 'img';
+    if (['doc','docx'].includes(ext)) return 'doc';
+    return 'other';
+  };
+  const iconEmoji = (name) => {
+    const cls = iconClass(name);
+    if (cls === 'pdf') return '📄';
+    if (cls === 'img') return '🖼';
+    if (cls === 'doc') return '📝';
+    return '📎';
+  };
+
+  const docsHtml = docs.map((d,i) => `
+    <div class="doc-item">
+      <div class="doc-icon ${iconClass(d.name)}">${iconEmoji(d.name)}</div>
+      <div class="doc-info">
+        <div class="doc-name">${d.name}</div>
+        <div class="doc-meta">${d.dateAdded || ''} ${d.size ? '· ' + d.size : ''}</div>
+      </div>
+      <span class="doc-type-badge ${typeBadge(d.docType)}">${d.docType||'other'}</span>
+      ${d.dataUrl ? `<button class="btn btn-xs btn-outline" onclick="downloadDoc('${d.id}')">↓</button>` : ''}
+      ${state.editMode ? `<button class="btn btn-xs btn-danger" onclick="removeDoc(${i})">✕</button>` : ''}
+    </div>`).join('');
+
+  return `
+    <div class="field-group">
+      <div class="field-group-title">Document Repository</div>
+      <p style="font-size:12px;color:var(--text-muted);margin-bottom:12px;">Attach drawings, specifications, and packaging specs per component.</p>
+      <div class="doc-list">
+        ${docsHtml || '<div style="color:var(--text-muted);font-size:13px;">No documents attached.</div>'}
+      </div>
+      ${state.editMode ? `
+        <div style="margin-top:14px;">
+          <div style="display:flex;gap:8px;align-items:center;margin-bottom:8px;">
+            <label style="font-size:12px;font-weight:500;color:var(--text-muted);">Document Type:</label>
+            <select id="docTypeSelect" style="border:1px solid var(--border);border-radius:4px;padding:4px 8px;font-size:12px;">
+              <option value="drawing">Drawing</option>
+              <option value="spec">Specification</option>
+              <option value="packaging">Packaging Spec</option>
+              <option value="other">Other</option>
+            </select>
+          </div>
+          <div class="upload-drop" onclick="document.getElementById('docFileInput').click()">
+            <input type="file" id="docFileInput" multiple onchange="attachDoc(event)">
+            <div style="font-size:24px;margin-bottom:4px;">📎</div>
+            <div style="font-size:13px;">Click to attach files</div>
+            <div style="font-size:11px;color:#94a3b8;margin-top:4px;">Drawings, specs, packaging files</div>
+          </div>
+        </div>` : ''}
+    </div>`;
+}
+
+// ===================== EDIT MODE =====================
+function openAndEdit(id) {
+  selectComponent(id);
+  setTimeout(() => {
+    state.editMode = true;
+    state.editBuffer = JSON.parse(JSON.stringify(getComp()));
+    document.getElementById('editBanner').classList.remove('hidden');
+    document.getElementById('globalEditBtn').textContent = 'Cancel Edit';
+    document.getElementById('globalEditBtn').style.background = 'var(--danger)';
+    document.getElementById('globalEditBtn').style.color = 'white';
+    document.getElementById('globalEditBtn').style.borderColor = 'var(--danger)';
+    renderPanel();
+  }, 50);
+}
+
+function toggleEditMode() {
+  if (!state.selectedId) {
+    alert('Select a component row first, then click Edit — or use the ✎ Edit button directly on each row.');
+    return;
+  }
+  if (state.editMode) { cancelEdit(); return; }
+  state.editMode = true;
+  state.editBuffer = JSON.parse(JSON.stringify(getComp()));
+  document.getElementById('editBanner').classList.remove('hidden');
+  document.getElementById('globalEditBtn').textContent = 'Cancel Edit';
+  document.getElementById('globalEditBtn').style.background = 'var(--danger)';
+  document.getElementById('globalEditBtn').style.color = 'white';
+  document.getElementById('globalEditBtn').style.borderColor = 'var(--danger)';
+  renderPanel();
+}
+
+function cancelEdit() {
+  state.editMode = false;
+  state.editBuffer = null;
+  document.getElementById('editBanner').classList.add('hidden');
+  resetEditBtn();
+  if (state.selectedId) renderPanel();
+}
+
+function saveEdit() {
+  if (!state.editBuffer) return;
+  const idx = appData.components.findIndex(c => c.id === state.editBuffer.id);
+  if (idx !== -1) appData.components[idx] = state.editBuffer;
+  save();
+  cancelEdit();
+  renderAll();
+}
+
+function resetEditBtn() {
+  const btn = document.getElementById('globalEditBtn');
+  btn.textContent = '✎ Edit';
+  btn.style.background = '';
+  btn.style.color = '';
+  btn.style.borderColor = '';
+}
+
+function updateBuffer(el) {
+  if (!state.editBuffer) return;
+  state.editBuffer[el.dataset.key] = el.value;
+  if (el.dataset.key === 'description') {
+    document.getElementById('panelTitle').textContent = el.value;
+  }
+  if (el.dataset.key === 'internalSku') {
+    document.getElementById('panelSku').textContent = el.value;
+  }
+}
+
+function updateSupplier(el) {
+  if (!state.editBuffer) return;
+  const idx = parseInt(el.dataset.sup);
+  state.editBuffer.suppliers[idx][el.dataset.skey] = el.value;
+}
+
+function updateAlternate(el) {
+  if (!state.editBuffer) return;
+  const idx = parseInt(el.dataset.alt);
+  state.editBuffer.alternates[idx][el.dataset.akey] = el.value;
+}
+
+function updateTier(el) {
+  if (!state.editBuffer) return;
+  const idx = parseInt(el.dataset.tier);
+  const key = el.dataset.tkey;
+  state.editBuffer.volumePricingTiers[idx][key] = el.value === '' ? null : Number(el.value);
+}
+
+function addTier() {
+  if (!state.editBuffer) return;
+  state.editBuffer.volumePricingTiers.push({ minQty: 1, maxQty: null, price: 0 });
+  renderActiveTab(state.editBuffer);
+}
+
+function removeTier(i) {
+  if (!state.editBuffer) return;
+  state.editBuffer.volumePricingTiers.splice(i, 1);
+  renderActiveTab(state.editBuffer);
+}
+
+function addSupplier() {
+  if (!state.editBuffer) return;
+  state.editBuffer.suppliers.push({ name:'', manufacturer:'', distributor:'', region:'', contact:'', phone:'', email:'', country:'' });
+  renderActiveTab(state.editBuffer);
+}
+
+function removeSupplier(i) {
+  if (!state.editBuffer) return;
+  state.editBuffer.suppliers.splice(i, 1);
+  renderActiveTab(state.editBuffer);
+}
+
+function addAlternate() {
+  if (!state.editBuffer) return;
+  state.editBuffer.alternates.push({ description:'', sku:'', manufacturer:'', compatibility:'', approvalStatus:'', notes:'' });
+  renderActiveTab(state.editBuffer);
+}
+
+function removeAlternate(i) {
+  if (!state.editBuffer) return;
+  state.editBuffer.alternates.splice(i, 1);
+  renderActiveTab(state.editBuffer);
+}
+
+function removeDoc(i) {
+  if (!state.editBuffer) return;
+  state.editBuffer.documents.splice(i, 1);
+  renderActiveTab(state.editBuffer);
+}
+
+function attachDoc(e) {
+  if (!state.editBuffer) return;
+  const docType = document.getElementById('docTypeSelect')?.value || 'other';
+  const files = Array.from(e.target.files);
+  files.forEach(file => {
+    if (file.size > 5 * 1024 * 1024) { alert(`${file.name} is too large (max 5MB for browser storage).`); return; }
+    const reader = new FileReader();
+    reader.onload = (ev) => {
+      state.editBuffer.documents.push({
+        id: uid(),
+        name: file.name,
+        docType: docType,
+        size: formatBytes(file.size),
+        dateAdded: new Date().toLocaleDateString(),
+        dataUrl: ev.target.result
+      });
+      renderActiveTab(state.editBuffer);
+    };
+    reader.readAsDataURL(file);
+  });
+}
+
+function downloadDoc(docId) {
+  const comp = getComp();
+  if (!comp) return;
+  const doc = comp.documents.find(d => d.id === docId);
+  if (!doc || !doc.dataUrl) return;
+  const a = document.createElement('a');
+  a.href = doc.dataUrl;
+  a.download = doc.name;
+  a.click();
+}
+
+function formatBytes(bytes) {
+  if (bytes < 1024) return bytes + ' B';
+  if (bytes < 1024*1024) return (bytes/1024).toFixed(1) + ' KB';
+  return (bytes/1024/1024).toFixed(1) + ' MB';
+}
+
+function attachPanelEvents() {
+  // Events attached inline via onclick attributes
+}
+
+// ===================== FILTERS =====================
+function onToolbarSearch(val) {
+  state.searchQuery = val;
+  renderTable();
+  renderSidebar();
+}
+
+function applyFilters() {
+  state.searchQuery = document.getElementById('toolbarSearch').value;
+  state.categoryFilter = document.getElementById('categoryFilter').value;
+  state.sortField = document.getElementById('sortSelect').value;
+  if (state.categoryFilter) { state.sidebarCategory = ''; state.subcategoryFilter = ''; }
+  renderTable();
+  renderSidebar();
+}
+
+function setSortField(f) {
+  state.sortField = f;
+  document.getElementById('sortSelect').value = f;
+  renderTable();
+}
+
+function setSidebarCat(cat) {
+  state.sidebarCategory = cat;
+  state.categoryFilter = '';
+  state.subcategoryFilter = '';
+  document.getElementById('categoryFilter').value = '';
+  renderTable();
+  renderSidebar();
+}
+
+function setSubcategoryFilter(sub) {
+  state.subcategoryFilter = sub;
+  renderTable();
+  renderSidebar();
+}
+
+// ===================== ADD COMPONENT =====================
+function openAddComponent() {
+  document.getElementById('addComponentModal').classList.remove('hidden');
+}
+
+function addManualComponent() {
+  const get = id => document.getElementById(id).value.trim();
+  const sku = get('newSku');
+  const desc = get('newDescription');
+  if (!sku || !desc) { alert('SKU and Description are required.'); return; }
+  const sup = get('newSupplier');
+  const comp = {
+    id: uid(),
+    partNumber: get('newPartNumber'),
+    internalSku: sku,
+    description: desc,
+    category: get('newCategory'),
+    subcategory: get('newSubcategory'),
+    specifications: get('newSpecs'),
+    material: get('newMaterial'),
+    dimensions: get('newDimensions'),
+    unitOfMeasure: get('newUnit'),
+    suppliers: sup ? [{ name: sup, manufacturer:'', distributor:'', region:'', contact:'', phone:'', email:'', country:'' }] : [],
+    currentPrice: parseFloat(get('newPrice')) || 0,
+    volumePricingTiers: [],
+    moq: get('newMoq'),
+    toolingSetupCost: '',
+    standardLeadTime: get('newLeadTime'),
+    paymentTerms: get('newPaymentTerms') || STANDARD_PAYMENT,
+    shippingTerms: '',
+    alternates: [],
+    documents: [],
+    notes: get('newNotes'),
+    contractSource: 'Manual Entry'
+  };
+  appData.components.push(comp);
+  save();
+  document.getElementById('addComponentModal').classList.add('hidden');
+  renderAll();
+  selectComponent(comp.id);
+}
+
+// ===================== CONTRACT UPLOAD =====================
+let uploadMode = 'contract';
+function openUploadModal(mode) {
+  uploadMode = mode || 'contract';
+  const isQuote = uploadMode === 'quote';
+  document.getElementById('uploadModal').classList.remove('hidden');
+  document.getElementById('uploadModalTitle').textContent = isQuote ? '⬆ Upload Quote' : '⬆ Upload Contract';
+  document.getElementById('contractTextarea').placeholder = isQuote
+    ? 'Paste supplier quote here — pricing, quantities, lead times, contact info…'
+    : 'Paste SOW, contract, or rate card text here…';
+  document.getElementById('previewSection').classList.add('hidden');
+  document.getElementById('addParsedBtn').classList.add('hidden');
+  document.getElementById('parseStatus').innerHTML = '';
+  document.getElementById('contractTextarea').value = '';
+  document.getElementById('uploadedFileName').textContent = '';
+  resetDropZone();
+  parsedComponents = [];
+}
+
+function toggleApiKey() {
+  const row = document.getElementById('apiKeyRow');
+  const icon = document.getElementById('aiToggleIcon');
+  const shown = row.style.display !== 'none';
+  row.style.display = shown ? 'none' : 'flex';
+  icon.style.transform = shown ? '' : 'rotate(90deg)';
+}
+
+function resetDropZone() {
+  const dz = document.getElementById('dropZone');
+  dz.style.borderColor = 'var(--border-strong)';
+  dz.style.background = '';
+  document.getElementById('dropZoneIcon').textContent = '📂';
+  document.getElementById('dropZoneTitle').textContent = 'Drag & drop your file here';
+}
+
+function onDragOver(e) {
+  e.preventDefault();
+  const dz = document.getElementById('dropZone');
+  dz.style.borderColor = 'var(--primary)';
+  dz.style.background = 'var(--primary-light)';
+  document.getElementById('dropZoneIcon').textContent = '📥';
+}
+
+function onDragLeave(e) { resetDropZone(); }
+
+function onDrop(e) {
+  e.preventDefault();
+  resetDropZone();
+  const files = e.dataTransfer.files;
+  if (files && files.length) handleFileUpload({ target: { files } });
+}
+
+function closeUploadModal() {
+  document.getElementById('uploadModal').classList.add('hidden');
+}
+
+
+// ── PDF EXTRACTION via dynamically loaded PDF.js ──────────────────────────
+const PDFJS_CDN = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js';
+const PDFJS_WORKER = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+
+async function loadPdfJs() {
+  if (typeof pdfjsLib !== 'undefined') return true;
+  return new Promise(resolve => {
+    const s = document.createElement('script');
+    s.src = PDFJS_CDN;
+    s.onload = () => resolve(true);
+    s.onerror = () => resolve(false);
+    document.head.appendChild(s);
+  });
+}
+
+async function doPdfExtract(arrayBuffer) {
+  const pdf = await pdfjsLib.getDocument({ data: new Uint8Array(arrayBuffer) }).promise;
+  let fullText = '';
+  for (let p = 1; p <= pdf.numPages; p++) {
+    const page = await pdf.getPage(p);
+    const content = await page.getTextContent();
+    let pageText = '';
+    let lastY = null;
+    for (const item of content.items) {
+      if (item.str === undefined) continue;
+      if (lastY !== null && Math.abs(item.transform[5] - lastY) > 8) pageText += '\n';
+      pageText += item.str + (item.hasEOL ? '\n' : ' ');
+      lastY = item.transform[5];
+    }
+    fullText += pageText + '\n';
+  }
+  return fullText.trim();
+}
+
+async function extractPdfText(arrayBuffer) {
+  const loaded = await loadPdfJs();
+  if (!loaded) throw new Error('Could not load PDF reader — check your internet connection.');
+
+  // Approach 1: direct CDN worker URL (works in Chrome/Firefox from file://)
+  try {
+    pdfjsLib.GlobalWorkerOptions.workerSrc = PDFJS_WORKER;
+    return await doPdfExtract(arrayBuffer);
+  } catch (e1) {
+    console.warn('PDF.js CDN worker failed, trying blob worker:', e1);
+  }
+
+  // Approach 2: blob worker (fallback)
+  try {
+    const resp = await fetch(PDFJS_WORKER);
+    if (resp.ok) {
+      const blob = await resp.blob();
+      const blobUrl = URL.createObjectURL(blob);
+      pdfjsLib.GlobalWorkerOptions.workerSrc = blobUrl;
+      try {
+        return await doPdfExtract(arrayBuffer);
+      } finally {
+        URL.revokeObjectURL(blobUrl);
+      }
+    }
+  } catch (e2) {
+    console.warn('PDF.js blob worker failed:', e2);
+  }
+
+  throw new Error(
+    'PDF extraction failed.\n\nTip: Open this app via a local server instead of double-clicking the file.\n' +
+    'In Terminal, run:\n  cd "' + window.location.pathname.replace(/\/[^/]+$/, '') + '"\n  python3 -m http.server 8080\n' +
+    'Then open: http://localhost:8080\n\nAlternatively, paste the PDF text manually into the text box below.'
+  );
+}
+
+async function handleFileUpload(e) {
+  const file = e.target.files[0];
+  if (!file) return;
+  const nameEl = document.getElementById('uploadedFileName');
+  const dropTitle = document.getElementById('dropZoneTitle');
+  nameEl.textContent = '';
+  dropTitle.textContent = `Reading ${file.name}…`;
+  showParseStatus('loading', 'Extracting text…');
+
+  try {
+    let text = '';
+    if (file.name.toLowerCase().endsWith('.pdf')) {
+      const buf = await file.arrayBuffer();
+      text = await extractPdfText(buf);
+      if (!text || text.length < 20)
+        throw new Error('Could not extract readable text. This may be a scanned PDF — try copying and pasting the text manually instead.');
+    } else {
+      text = await file.text();
+    }
+    const ta = document.getElementById('contractTextarea');
+    ta.value = text;
+    ta.scrollTop = 0;
+    nameEl.textContent = `✓ ${file.name} (${text.length.toLocaleString()} chars)`;
+    dropTitle.textContent = 'Drag & drop your file here';
+    showParseStatus('success', `Text extracted successfully — ${text.length.toLocaleString()} characters. Click "Parse Document" below.`);
+  } catch (err) {
+    dropTitle.textContent = 'Drag & drop your file here';
+    nameEl.textContent = '';
+    showParseStatus('error', err.message);
+  }
+}
+
+// ── SMART BUILT-IN PARSER ────────────────────────────────
+function parseTextLocally(text, mode) {
+  const results = [];
+  const isQuote = mode === 'quote';
+  const source = isQuote ? 'Supplier Quote' : 'Uploaded Document';
+
+  // ── Step 1: Extract all key:value pairs from the document ──────────────
+  const kvMap = {};
+  const kvRe = /^([^:\n\r]{2,60}):\s*(.{1,200})$/gm;
+  let kvm;
+  while ((kvm = kvRe.exec(text)) !== null) {
+    kvMap[kvm[1].trim().toLowerCase()] = kvm[2].trim();
+  }
+
+  // Helper: find first matching kv key
+  const kv = (...keys) => {
+    for (const k of keys) {
+      const hit = Object.entries(kvMap).find(([key]) => key.includes(k));
+      if (hit && hit[1]) return hit[1];
+    }
+    return '';
+  };
+
+  // ── Step 2: Extract global fields ──────────────────────────────────────
+  const paymentTerms = kv('payment term', 'pay term', 'terms of payment');
+  const shippingTerms = kv('shipping term', 'ship term', 'fob', 'incoterm');
+  const leadTime = kv('lead time', 'production time', 'delivery time', 'turnaround');
+
+  let supplierName = kv('supplier', 'vendor', 'company', 'manufacturer', 'prepared by', 'from');
+  if (!supplierName) {
+    const sm = text.match(/([A-Z][A-Za-z\s]+(?:LLC|Inc|Corp|Co\.?|Ltd|Company|Quest|Labs|Sciences|Nutrition|Pharma))/);
+    if (sm) supplierName = sm[1].trim();
+  }
+
+  // ── Step 3: Try to find explicit line items (table / rate-card rows) ───
+  // Pattern A: SKU code + dollar price on same line
+  const rateRows = [...text.matchAll(/([A-Z]{1,6}[-_]?[A-Z0-9]{2,}[-_]?\d{0,6})\b[^\n]{0,80}\$\s*([\d,]+\.?\d*)/g)];
+  rateRows.forEach(m => {
+    const sku = m[1];
+    const price = parseFloat(m[2].replace(/,/g,''));
+    const snippet = text.substring(Math.max(0, m.index-80), m.index+150);
+    const descM = snippet.match(/([A-Z][A-Za-z0-9 ',\-\/]+?)(?:\s{2,}|\t|\|)/);
+    const moqM = snippet.match(/([\d,]+)\s*(?:units?|pcs?|ea\b|bags?|bottles?|boxes?)/i);
+    const ltM = snippet.match(/(\d+[-–]\d+\s*(?:days?|weeks?|months?)|\d+\s*(?:days?|weeks?|months?))/i);
+    results.push({
+      internalSku: sku, partNumber: '', description: descM ? descM[1].trim() : sku,
+      category: 'Supplements', subcategory: '', specifications: '',
+      material: '', dimensions: '', unitOfMeasure: '',
+      moq: moqM ? moqM[1] : '', currentPrice: price, volumePricingTiers: [],
+      standardLeadTime: ltM ? ltM[1] : leadTime,
+      paymentTerms, shippingTerms, supplierName, notes: '', contractSource: source
+    });
+  });
+
+  // Pattern B: "price"/"unit price"/"rate" keyword + number
+  if (results.length === 0) {
+    const priceRows = [...text.matchAll(/(?:unit\s+price|price\s+per|price|rate|cost)[:\s]+\$?\s*([\d,]+\.?\d{0,4})/gi)];
+    priceRows.forEach((pm, i) => {
+      const price = parseFloat(pm[1].replace(/,/g,''));
+      if (isNaN(price) || price <= 0) return;
+      const around = text.substring(Math.max(0, pm.index-400), pm.index+300);
+      const descM = around.match(/(?:product|item|description|formula|name)[:\s]+([^\n\r]{3,80})/i);
+      const skuM = around.match(/(?:sku|part\s*#?|item\s*#?)[:\s]+([A-Z0-9\-]{3,25})/i)
+                || around.match(/(?:quote\s*#?)[:\s]*([A-Za-z0-9\-]+)/i);
+      const moqM = around.match(/(?:moq|min(?:imum)?\s+order|order\s+qty)[:\s]+([\d,]+)/i);
+      const ltM  = around.match(/(\d+[-–]\d+\s*(?:days?|weeks?|months?)|\d+\s*(?:days?|weeks?|months?))/i);
+      results.push({
+        internalSku: skuM ? skuM[1].trim() : `ITEM-${String(i+1).padStart(3,'0')}`,
+        partNumber: '', description: descM ? descM[1].trim() : `Item ${i+1}`,
+        category: 'Supplements', subcategory: '', specifications: '',
+        material: '', dimensions: '', unitOfMeasure: '',
+        moq: moqM ? moqM[1] : '', currentPrice: price, volumePricingTiers: [],
+        standardLeadTime: ltM ? ltM[1] : leadTime,
+        paymentTerms, shippingTerms, supplierName, notes: '', contractSource: source
+      });
+    });
+  }
+
+  // ── Step 4: Form / spec-sheet fallback — treat whole doc as 1 component ─
+  if (results.length === 0 && Object.keys(kvMap).length >= 2) {
+    const desc = kv('product name','product','formula','item name','item','description','name','sku')
+              || kv('brand','label','style');
+    const moq = kv('moq','minimum order','min order','minimum quantity','order quantity','quantity');
+    const priceMatch = text.match(/\$\s*([\d,]+\.?\d{0,4})/);
+    const price = priceMatch ? parseFloat(priceMatch[1].replace(/,/g,'')) : 0;
+    const ltM = text.match(/(\d+[-–]\d+\s*(?:days?|weeks?|months?)|\d+\s*(?:days?|weeks?|months?))/i);
+
+    // Build specs block from all kv pairs not already used as named fields
+    const usedKeys = new Set(['payment term','pay term','terms of payment','shipping term','ship term','fob',
+      'incoterm','lead time','production time','delivery time','turnaround','supplier','vendor','company',
+      'manufacturer','prepared by','from','product name','product','formula','item name','item',
+      'description','name','sku','moq','minimum order','min order','minimum quantity','order quantity','quantity']);
+    const specs = Object.entries(kvMap)
+      .filter(([k]) => ![...usedKeys].some(u => k.includes(u)))
+      .map(([k, v]) => `${k.charAt(0).toUpperCase()+k.slice(1)}: ${v}`)
+      .join('\n');
+
+    results.push({
+      internalSku: kv('sku','item #','part #','quote #') || 'IMPORTED-001',
+      partNumber: kv('part number','part no','part #') || '',
+      description: desc || (supplierName ? `${supplierName} Quote` : 'Imported Component'),
+      category: 'Supplements', subcategory: '', specifications: specs,
+      material: kv('material','substrate','base'), dimensions: kv('dimensions','size','bottle size','container'),
+      unitOfMeasure: kv('unit of measure','uom','unit'),
+      moq, currentPrice: price, volumePricingTiers: [],
+      standardLeadTime: ltM ? ltM[1] : leadTime,
+      paymentTerms, shippingTerms, supplierName, notes: '', contractSource: source
+    });
+  }
+
+  // Deduplicate
+  const seen = new Set();
+  return results.filter(r => { if (seen.has(r.internalSku)) return false; seen.add(r.internalSku); return true; });
+}
+
+async function parseContract() {
+  const apiKey = document.getElementById('apiKeyInput').value.trim();
+  const text = document.getElementById('contractTextarea').value.trim();
+  if (!text) { showParseStatus('error', 'Please drag in a file or paste text first.'); return; }
+
+  document.getElementById('parseBtn').disabled = true;
+
+  // Use Claude API if key provided, otherwise smart built-in parser
+  if (apiKey) {
+    showParseStatus('loading', 'Parsing with Claude AI…');
+    const isQuote = uploadMode === 'quote';
+    const systemPrompt = isQuote
+      ? `You are a procurement specialist. Extract all line items from this supplier quote. Return ONLY a valid JSON array. Each object: internalSku, partNumber, description, category, subcategory, specifications, material, dimensions, unitOfMeasure, moq, currentPrice (number), volumePricingTiers (array of {minQty, maxQty, price}), standardLeadTime, paymentTerms, shippingTerms, supplierName, notes, contractSource (set to "Supplier Quote"). Focus on pricing, quantities, and lead times. Empty string for unknown fields, 0 for unknown prices.`
+      : `You are a contract data extraction specialist. Extract all components, parts, and SKUs from the provided contract or rate card. Return ONLY a valid JSON array. Each object: internalSku, partNumber, description, category, subcategory, specifications, material, dimensions, unitOfMeasure, moq, currentPrice (number), volumePricingTiers (array of {minQty, maxQty, price}), standardLeadTime, paymentTerms, shippingTerms, supplierName, notes, contractSource. Empty string for unknown fields, 0 for unknown prices.`;
+    try {
+      const resp = await fetch('https://api.anthropic.com/v1/messages', {
+        method: 'POST',
+        headers: { 'x-api-key': apiKey, 'anthropic-version': '2023-06-01', 'content-type': 'application/json', 'anthropic-dangerous-direct-browser-access': 'true' },
+        body: JSON.stringify({ model: 'claude-sonnet-4-6', max_tokens: 8000, system: systemPrompt, messages: [{ role: 'user', content: `Extract all components:\n\n${text.substring(0, 50000)}` }] })
+      });
+      if (!resp.ok) { const e = await resp.json(); throw new Error(e.error?.message || `API error ${resp.status}`); }
+      const data = await resp.json();
+      let raw = data.content[0].text.trim().replace(/^```(?:json)?\n?/, '').replace(/\n?```$/, '');
+      parsedComponents = Array.isArray(JSON.parse(raw)) ? JSON.parse(raw) : [];
+      showParseStatus('success', `Claude extracted ${parsedComponents.length} component(s). Review and select below.`);
+      renderPreviewTable();
+    } catch(err) {
+      showParseStatus('error', `Claude error: ${err.message}`);
+    }
+  } else {
+    showParseStatus('loading', 'Scanning document…');
+    await new Promise(r => setTimeout(r, 300));
+    parsedComponents = parseTextLocally(text, uploadMode);
+    if (parsedComponents.length) {
+      showParseStatus('success', `Found ${parsedComponents.length} component(s). Review and select below. Tip: Add a Claude API key above for better accuracy on complex documents.`);
+      renderPreviewTable();
+    } else {
+      showParseStatus('error', 'Could not automatically detect components. Try expanding "Enhance with Claude AI" above and add your API key for better extraction.');
+    }
+  }
+  document.getElementById('parseBtn').disabled = false;
+}
+
+function showParseStatus(type, msg) {
+  const el = document.getElementById('parseStatus');
+  const spinner = type === 'loading' ? '<span class="spinner"></span>' : '';
+  const safeMsg = msg.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/\n/g,'<br>');
+  el.innerHTML = `<div class="status-msg ${type}" style="white-space:pre-wrap">${spinner}${safeMsg}</div>`;
+}
+
+function renderPreviewTable() {
+  if (!parsedComponents.length) return;
+  document.getElementById('previewSection').classList.remove('hidden');
+  document.getElementById('addParsedBtn').classList.remove('hidden');
+  const tbody = document.getElementById('previewTableBody');
+  tbody.innerHTML = parsedComponents.map((c, i) => `
+    <tr>
+      <td class="check-col"><input type="checkbox" class="parsed-check" data-idx="${i}" checked></td>
+      <td><span class="sku-badge" style="font-size:11px;">${c.internalSku||'—'}</span></td>
+      <td style="font-size:13px;max-width:180px;">${c.description||'—'}</td>
+      <td>${c.currentPrice ? '$' + Number(c.currentPrice).toFixed(2) : '—'}</td>
+      <td style="font-size:12px;color:var(--text-muted);">${c.standardLeadTime||'—'}</td>
+      <td style="font-size:12px;color:var(--text-muted);">${c.supplierName||'—'}</td>
+    </tr>`).join('');
+}
+
+function toggleSelectAll() {
+  const checked = document.getElementById('selectAllParsed').checked;
+  document.querySelectorAll('.parsed-check').forEach(cb => cb.checked = checked);
+}
+
+function addParsedComponents() {
+  const checks = document.querySelectorAll('.parsed-check');
+  let added = 0;
+  checks.forEach(cb => {
+    if (!cb.checked) return;
+    const raw = parsedComponents[parseInt(cb.dataset.idx)];
+    const comp = {
+      id: uid(),
+      partNumber: raw.partNumber || '',
+      internalSku: raw.internalSku || '',
+      description: raw.description || 'Unnamed Component',
+      category: raw.category || 'Other',
+      subcategory: raw.subcategory || '',
+      specifications: raw.specifications || '',
+      material: raw.material || '',
+      dimensions: raw.dimensions || '',
+      unitOfMeasure: raw.unitOfMeasure || '',
+      suppliers: raw.supplierName ? [{ name: raw.supplierName, manufacturer:'', distributor:'', region:'', contact:'', phone:'', email:'', country:'' }] : [],
+      currentPrice: parseFloat(raw.currentPrice) || 0,
+      volumePricingTiers: raw.volumePricingTiers || [],
+      moq: raw.moq || '',
+      toolingSetupCost: '',
+      standardLeadTime: raw.standardLeadTime || '',
+      paymentTerms: raw.paymentTerms || STANDARD_PAYMENT,
+      shippingTerms: raw.shippingTerms || '',
+      alternates: [],
+      documents: [],
+      notes: raw.notes || '',
+      contractSource: raw.contractSource || 'Parsed from upload'
+    };
+    appData.components.push(comp);
+    added++;
+  });
+  save();
+  closeUploadModal();
+  renderAll();
+  alert(`Added ${added} component(s) to the Component Master.`);
+}
+
+// ===================== STARTUP =====================
+init();
+</script>
+</body>
+</html>
